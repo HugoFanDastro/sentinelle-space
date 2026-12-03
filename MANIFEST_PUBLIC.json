@@ -14,9 +14,9 @@
       "source": ".gitattributes"
     },
     {
-      "bytes": 4678,
+      "bytes": 4720,
       "path": ".github/workflows/ci.yml",
-      "sha256": "ecc7049c2a461c9ddcf9af8741190a13479a42b0d495905cb51467846b005351",
+      "sha256": "f7dfdd24bb104ec25bf83c39ac24d2dc089879c23c3ccd2debd46d07fbe78e26",
       "source": "template:.github/workflows/ci.yml"
     },
     {
@@ -1744,5 +1744,5 @@
   ],
   "policy_sha256": "871b490c7cce9200566690023f0678386807c5d609ba2cf153cb5524699f5d30",
   "schema": 1,
-  "source_commit": "6a129f92e492ab76485382f4309560ae7dce1ac4"
+  "source_commit": "59025cd508288a5611b27a03d1cb863e2c1906fd"
 }

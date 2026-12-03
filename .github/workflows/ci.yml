@@ -134,6 +134,7 @@ jobs:
             tests/test_ci_validation.py \
             tests/test_cometes.py \
             tests/test_sites.py \
+            tests/test_database_init.py \
             tests/test_secrets_repo.py \
             tests/test_p10a_communautaire.py \
             tests/test_p10b_fiabilite.py \
