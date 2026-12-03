@@ -44,9 +44,9 @@
       "source": "template:NOTICE"
     },
     {
-      "bytes": 15593,
+      "bytes": 15628,
       "path": "README.md",
-      "sha256": "92fd5531125853d424bf168483f880d6b33af18a566bb153d63b8633079c5f8f",
+      "sha256": "e83619bf03b83a87f6f9cd22b063e1f591f537f96badb176de127aaa3c3967d2",
       "source": "template:README.md"
     },
     {
@@ -1744,5 +1744,5 @@
   ],
   "policy_sha256": "871b490c7cce9200566690023f0678386807c5d609ba2cf153cb5524699f5d30",
   "schema": 1,
-  "source_commit": "59025cd508288a5611b27a03d1cb863e2c1906fd"
+  "source_commit": "f16b52916b08db686b2fdccac0635cd29b386912"
 }

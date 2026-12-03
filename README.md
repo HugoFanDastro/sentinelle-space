@@ -146,7 +146,7 @@ uncertainties.
 ## Installation
 
 ```bash
-git clone <repository-url> sentinelle-space
+git clone https://github.com/example-org/sentinelle-space.git sentinelle-space
 cd sentinelle-space
 
 python -m venv .venv
