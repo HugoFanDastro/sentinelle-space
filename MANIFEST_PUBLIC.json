@@ -86,9 +86,9 @@
       "source": "documentation/dependencies.md"
     },
     {
-      "bytes": 5906,
+      "bytes": 6580,
       "path": "documentation/installation.md",
-      "sha256": "8419b961a63aa9e643d78904e45a31d520e8542704332338fc55245cf395b078",
+      "sha256": "2513957bc92729784185ac95c76318252ac6d862cb5e08419d2017f44e935056",
       "source": "documentation/installation.md"
     },
     {
@@ -1744,5 +1744,5 @@
   ],
   "policy_sha256": "871b490c7cce9200566690023f0678386807c5d609ba2cf153cb5524699f5d30",
   "schema": 1,
-  "source_commit": "fe37a863fe49d953bf1a7ecf8d2a4c332006af70"
+  "source_commit": "6a129f92e492ab76485382f4309560ae7dce1ac4"
 }

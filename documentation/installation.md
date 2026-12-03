@@ -131,12 +131,33 @@ The complete suite is intentionally not part of the quick-start path:
 some tests cover optional integrations and need local fixtures. The
 public test suite never uses a production database or a real webhook.
 
-## Offline use
+## Offline demo
 
-There is no complete offline demo. Local astronomical calculations need
-the DE421 ephemeris once; after it is present, modules that only use
-local calculations do not need the network. Modules that fetch a source
-API still need that API, even in `--dry-run`.
+A complete offline run is not possible: every module either fetches a
+source API or needs the DE421 ephemeris once. The rendering layer can be
+exercised without network, database or webhook:
+
+```bash
+python - <<'PY'
+from sentinelle.core.embed_templates import comet_embed
+
+payload = comet_embed(
+    comet_name="C/2026 Demo",
+    magnitude="8.1",
+    altitude="Site Alpha 34 deg",
+    visibility_period="21:00-23:00",
+).to_dict()
+print(payload["title"])
+PY
+```
+
+This builds a real embed payload from fixed values; it proves that the
+rendering stack imports and runs on the installed environment. It never
+contacts Discord.
+
+Local astronomical calculations need DE421 once; after it is present,
+modules that only use local calculations do not need the network. Modules
+that fetch a source API still need that API, even in `--dry-run`.
 
 ## Troubleshooting
 
@@ -148,7 +169,7 @@ API still need that API, even in `--dry-run`.
 | Webhook `401`/`404` | Webhook revoked or wrong URL. | Create a new webhook and update `.env`. |
 | Webhook `429` | Discord rate limit. | The sender waits for a bounded `Retry-After`; the next cycle resumes. |
 | `database is locked` | Another writer holds the file. | Check for a second process on the same database. |
-| `ALARME : la base ... N'EXISTE PLUS` | Production database missing. | Restore from `backups/`; do not create an empty file. |
+| `ALARME : la base ... N'EXISTE PLUS` | Production database missing, or first install without the opt-in. | Restore from `backups/`; on a genuine first install use `SENTINELLE_INIT_DB=1 python -m sentinelle.core.database`. |
 | No message posted | Nothing new, calm sky, duplicate guard or explicit failure. | Run `--once <module> --dry-run` and read the logs. |
 | Module ignored at startup | Enabled but not implemented. | Check the module name in the log; remove or implement it. |
 | `MODE TEST ACTIF` in logs | `MODE_TEST=1` is set. | Set `MODE_TEST=0` and restart for normal delivery. |
