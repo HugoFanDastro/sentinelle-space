@@ -1,0 +1,212 @@
+[
+  {
+    "id": 0,
+    "titre": "SH2-129 (Nébuleuse de la Chauve-souris en Vol)",
+    "texte": "La nébuleuse du Calmar qui est à l'intérieur est restée invisible jusqu'en 2011 ! Elle a été découverte par un astrophotographe amateur français, Nicolas Outters. C'est la preuve qu'on peut encore découvrir des structures géantes à notre époque avec du matériel d'amateur."
+  },
+  {
+    "id": 1,
+    "titre": "M90 / NGC 4569 / ARP 76 - La galaxie qui saigne",
+    "texte": "M90 (dans la Vierge) est l'une des rares galaxies qui ne s'éloigne pas de nous, mais qui se rapproche. À cause de sa vitesse folle à travers l'amas de la Vierge, elle perd son gaz par compression (un peu comme si elle s'évaporait), laissant derrière elle une traînée de poussière rougeoyante."
+  },
+  {
+    "id": 2,
+    "titre": "Rosetta et 67P",
+    "texte": "En 2014, la sonde Rosetta a \"senti\" la comète 67P. Verdict ? Elle sent l'œuf pourri (hydrogène sulfuré), l'écurie (ammoniac) et le formol. Pas franchement le parfum qu'on imaginait pour une voyageuse céleste."
+  },
+  {
+    "id": 3,
+    "titre": "L'étoile du Pistolet",
+    "texte": "Dans la constellation du Sagittaire, l'étoile Pistol est si brillante qu'en 10 secondes, elle émet autant d'énergie que notre Soleil en un an. Elle est si massive qu'elle lutte littéralement contre sa propre lumière pour ne pas exploser."
+  },
+  {
+    "id": 4,
+    "titre": "Le record de vitesse humain",
+    "texte": "Ce n'est pas un astronaute qui détient le record, mais la sonde Parker Solar Probe. Lors de son approche du 24 décembre 2024, elle a atteint environ 692 000 km/h (430 000 mph) par rapport au Soleil. À cette vitesse, vous feriez Paris - New York en une trentaine de secondes."
+  },
+  {
+    "id": 5,
+    "titre": "M1 / NGC 1952 (Nébuleuse du Crabe)",
+    "texte": "La Supernova qui a créé la Nébuleuse du Crabe était si lumineuse qu'on pouvait lire un livre la nuit à sa seule lumière. Les astronomes chinois l'ont consignée comme une \"étoile invitée\". Elle a même été vue en plein jour en l'an 1054 pendant 23 jours consécutifs !"
+  },
+  {
+    "id": 6,
+    "titre": "M31 / NGC 224 (Galaxie d'Andromède)",
+    "texte": "Andromède a un \"double noyau\". Les astronomes pensent que c'est le reste d'une galaxie plus petite qu'elle a littéralement dévorée il y a des milliards d'années. Dans environ 4 à 5 milliards d'années, notre galaxie (la Voie Lactée) et celle d'Andromède (qui se rapproche de nous à 110 km/s) vont entrer en collision. Mais l'espace est tellement vide que les étoiles ne se heurteront probablement jamais ; elles vont simplement danser et se mélanger pour former une nouvelle galaxie elliptique : Milkomeda."
+  },
+  {
+    "id": 7,
+    "titre": "Le Grand Attracteur",
+    "texte": "Notre galaxie et des milliers d'autres sont aspirées vers un point invisible de l'espace situé dans la direction du Centaure. On ne peut pas voir ce que c'est car c'est caché derrière le disque de notre propre Voie Lactée (la \"Zone d'Évitement\")."
+  },
+  {
+    "id": 8,
+    "titre": "Nébuleuse du Boomerang",
+    "texte": "C'est l'endroit le plus froid de l'univers connu. Sa température est de -272 °C, soit seulement 1 degré au-dessus du zéro absolu."
+  },
+  {
+    "id": 9,
+    "titre": "Jupiter",
+    "texte": "Les éclairs sur Jupiter sont 1 000 fois plus puissants que sur Terre. De plus, à cause de la pression atmosphérique extrême, il y pleuvrait littéralement des diamants dans les couches profondes de l'atmosphère jovienne."
+  },
+  {
+    "id": 10,
+    "titre": "L'étoile la plus rapide",
+    "texte": "S5-HVS1 a été éjectée par le trou noir supermassif au centre de notre galaxie. Elle voyage à 6 millions de km/h. À cette vitesse, elle finira par quitter définitivement la Voie Lactée pour errer dans le vide intergalactique."
+  },
+  {
+    "id": 11,
+    "titre": "Le premier \"bug\" spatial",
+    "texte": "En 1962, la sonde Mariner 1 a explosé en plein vol à cause d'un simple trait d'union manquant dans une ligne de code de son logiciel de guidage."
+  },
+  {
+    "id": 12,
+    "titre": "Vanguard 1",
+    "texte": "Lancé en 1958, c'est le plus vieux satellite artificiel encore en orbite autour de la Terre. Il ne fonctionne plus depuis longtemps, mais il devrait rester là-haut pendant encore 200 ans."
+  },
+  {
+    "id": 13,
+    "titre": "La plus haute montagne du système solaire",
+    "texte": "Le plus haut sommet du système solaire n'est pas l'Everest, mais l'Olympus Mons sur Mars. C'est un volcan bouclier de 22,5 km de haut, soit près de trois fois l'Everest. Sa base est si large qu'elle couvrirait quasiment toute la France."
+  },
+  {
+    "id": 14,
+    "titre": "Vénus",
+    "texte": "Sur Vénus, une \"journée\" est plus longue qu'une \"année\". La planète tourne sur elle-même si lentement qu'il lui faut 243 jours terrestres pour faire un tour complet, alors qu'elle fait le tour du Soleil en seulement 225 jours."
+  },
+  {
+    "id": 15,
+    "titre": "Des nuages d'alcool",
+    "texte": "Il existe d'immenses nuages de gaz dans l'espace, comme Sagittarius B2, qui contiennent des milliards de litres d'alcool (éthanol et méthanol). Malheureusement, il y a aussi du formiate d'éthyle, qui donne à ce nuage une odeur de framboise et de rhum."
+  },
+  {
+    "id": 16,
+    "titre": "Voyager 1",
+    "texte": "Lancée en 1977, la sonde Voyager 1 est l'objet humain le plus éloigné de la Terre. Elle se trouve à plus de 24 milliards de kilomètres. Elle transporte un disque d'or contenant des sons et des images de la Terre, au cas où une civilisation extraterrestre la croiserait un jour. Elle est située à un jour lumière de la Terre, donc la Terre et Voyager 1 mettent 24h à communiquer."
+  },
+  {
+    "id": 17,
+    "titre": "La densité des étoiles à neutrons",
+    "texte": "Une étoile à neutrons est si dense qu'une simple petite cuillère de sa matière pèserait environ un milliard de tonnes (soit le poids de l'Everest)."
+  },
+  {
+    "id": 18,
+    "titre": "Saturne",
+    "texte": "Au pôle Nord de Saturne, il existe un immense courant-jet qui prend la forme d'un hexagone quasi parfait. Chaque côté de cet hexagone est plus large que la Terre. On ne sait toujours pas exactement comment cette forme géométrique se maintient sur une planète gazeuse. Bien que Saturne soit immense, elle est composée principalement de gaz (hydrogène et hélium). Sa densité est inférieure à celle de l'eau. Si tu pouvais trouver une piscine assez grande, Saturne flotterait à la surface."
+  },
+  {
+    "id": 19,
+    "titre": "La Terre est minuscule",
+    "texte": "Si le Soleil était de la taille d'une porte d'entrée, la Terre serait de la taille d'une petite pièce de monnaie et la sonde Voyager 1 (l'objet humain le plus lointain) serait à peine à la fin de la rue."
+  },
+  {
+    "id": 20,
+    "titre": "Le Soleil",
+    "texte": "Le Soleil tourne autour du centre de la Voie Lactée à une vitesse de 800 000 km/h. Malgré cette vitesse, il lui faut environ 230 millions d'années pour faire un tour complet. La dernière fois que la Terre était à sa position actuelle dans la galaxie, les premiers dinosaures commençaient à peine à apparaître. La lumière met environ 8 minutes et 20 secondes pour voyager du Soleil jusqu'à tes yeux. Mais il a fallu des dizaines de milliers d'années à cette même lumière pour voyager du cœur du Soleil jusqu'à sa surface, car le Soleil est si dense que les photons passent leur temps à rebondir contre les atomes avant de pouvoir s'échapper. Le Soleil transforme environ 600 millions de tonnes d'hydrogène en hélium chaque seconde, perdant environ 4 millions de tonnes de masse par seconde, converties directement en énergie (E=mc²)."
+  },
+  {
+    "id": 21,
+    "titre": "Le point Némo",
+    "texte": "Il existe une zone dans l'Océan Pacifique appelée le Point Némo, l'endroit le plus éloigné de toute terre émergée. C'est là que les agences spatiales font s'écraser les vieux satellites et les stations spatiales (comme Mir, et bientôt l'ISS). Les humains les plus proches des débris sont souvent les astronautes de la station spatiale qui passent à 400 km au-dessus."
+  },
+  {
+    "id": 22,
+    "titre": "L'Énergie Noire",
+    "texte": "On sait que l'Univers s'étend, mais on a découvert qu'il s'étend de plus en plus vite. Quelque chose \"pousse\" l'espace. On appelle ça l'énergie noire. Elle représente 68% de tout l'Univers, mais on n'a absolument aucune idée de ce que c'est réellement."
+  },
+  {
+    "id": 23,
+    "titre": "Le message de l'Arecibo",
+    "texte": "En 1974, on a envoyé un message radio vers l'amas d'étoiles M13. Si quelqu'un répond, le message mettra 25 000 ans à arriver là-bas, et la réponse 25 000 ans à revenir. On a essentiellement lancé une bouteille à la mer à l'échelle de l'évolution humaine."
+  },
+  {
+    "id": 24,
+    "titre": "La Lune",
+    "texte": "Les astronautes d'Apollo n'ont pas fait que marcher ; ils ont posé des catadioptres (des miroirs). Aujourd'hui encore, des observatoires sur Terre tirent au laser sur ces miroirs pour mesurer la distance Terre-Lune au millimètre près. On sait ainsi que la Lune s'éloigne de nous de 3,8 cm par an. À cause des marées provoquées par la Lune, la rotation de la Terre ralentit. Les jours s'allongent de 1,7 milliseconde par siècle. Au temps des dinosaures, une journée ne durait que 23 heures."
+  },
+  {
+    "id": 25,
+    "titre": "Temporalité",
+    "texte": "Si tu pouvais compresser toute l'histoire de l'Univers (13,8 milliards d'années) en une seule année civile : le Big Bang est le 1er janvier à minuit, la Voie Lactée se forme en mars, le Système Solaire n'apparaît qu'en septembre, les Dinosaures arrivent le 24 décembre, et toute l'histoire humaine enregistrée occupe les 14 dernières secondes du 31 décembre."
+  },
+  {
+    "id": 26,
+    "titre": "La Voie Lactée",
+    "texte": "Au cœur de notre galaxie se trouve Sagittarius A*, un trou noir supermassif de 4 millions de fois la masse du Soleil. Tout ce que nous voyons dans le ciel tourne autour de ce point central invisible."
+  },
+  {
+    "id": 27,
+    "titre": "Scintillement",
+    "texte": "Les étoiles scintillent uniquement à cause de l'atmosphère terrestre qui fait dévier la lumière. Depuis l'espace, les étoiles sont des points de lumière fixes et nets. D'ailleurs, les planètes ne scintillent pas (ou très peu) car elles sont plus proches et apparaissent comme de minuscules disques plutôt que des points."
+  },
+  {
+    "id": 28,
+    "titre": "Les éclipses solaires",
+    "texte": "L'éclipse totale de Soleil est due à un pur hasard mathématique. Le Soleil est environ 400 fois plus grand que la Lune, mais il est aussi environ 400 fois plus loin de nous. Résultat : dans notre ciel, les deux objets ont exactement la même taille apparente. Comme la Lune s'éloigne de la Terre (3,8 cm par an), elle paraîtra de plus en plus petite dans le ciel. Dans environ 600 millions d'années, elle sera trop loin pour masquer entièrement le Soleil, il n'y aura plus que des éclipses annulaires. Lors d'une éclipse totale, l'ombre de la Lune se déplace à la surface de la Terre à environ 1 700 km/h à l'équateur, et encore plus vite près des pôles !"
+  },
+  {
+    "id": 29,
+    "titre": "Les éclipses de Lune",
+    "texte": "Si tu étais sur la Lune pendant une éclipse de Lune, tu verrais la Terre entourée d'un anneau de feu rouge. Tu contemplerais en fait tous les couchers et levers de soleil de la Terre en même temps."
+  },
+  {
+    "id": 30,
+    "titre": "Les comètes",
+    "texte": "La plupart des comètes proviennent des confins du système solaire, dans une région appelée le Nuage d'Oort, un immense réservoir de corps glacés situé bien au-delà de l'orbite de Pluton. Quand une comète est déviée vers le Soleil, elle commence à \"fondre\" (sublimer), ce qui crée sa queue. Une comète a souvent deux queues différentes : une queue de poussière (blanche/jaune) qui suit sa trajectoire, et une queue de gaz ionisé (bleue) qui pointe toujours à l'opposé du Soleil, repoussée par le vent solaire."
+  },
+  {
+    "id": 31,
+    "titre": "Les étoiles filantes",
+    "texte": "Une étoile filante est simplement un grain de poussière laissé derrière elle par une comète. Quand la Terre traverse ce nuage de débris, ces poussières entrent dans l'atmosphère à une vitesse folle (70 km/s) et brûlent à cause de la friction."
+  },
+  {
+    "id": 32,
+    "titre": "Hubble",
+    "texte": "Lancé en 1990, Hubble a changé notre vision du cosmos en s'affranchissant de l'atmosphère terrestre. Juste après son lancement, les scientifiques ont réalisé que son miroir avait un défaut de courbure de 2 micromètres, rendant les images floues. En 1993, une mission de la navette spatiale a dû aller lui \"mettre des lunettes\" en plein espace. Son image la plus célèbre, les Piliers de la Création, montre d'immenses colonnes de gaz où naissent de nouvelles étoiles, si grandes qu'il faudrait plusieurs années à la lumière pour les traverser. Hubble a aussi fixé un point du ciel qui semblait vide pendant 11 jours : ce \"vide\" contenait en fait 10 000 galaxies."
+  },
+  {
+    "id": 33,
+    "titre": "James Webb",
+    "texte": "Lancé fin 2021, c'est le télescope le plus puissant jamais construit. Il ne voit pas la lumière visible comme nous, mais l'infrarouge. Son miroir primaire mesure 6,5 mètres de large (contre 2,4m pour Hubble), composé de 18 segments hexagonaux recouverts d'or, le meilleur matériau pour réfléchir l'infrarouge. Pour détecter la chaleur très faible de l'Univers lointain, le JWST doit rester extrêmement froid (environ -233°C), grâce à un pare-soleil de la taille d'un terrain de tennis, composé de 5 couches de Kapton fines comme des cheveux."
+  },
+  {
+    "id": 34,
+    "titre": "Les constellations",
+    "texte": "Dans une constellation, les étoiles semblent proches les unes des autres, mais c'est une illusion d'optique. Une étoile peut être à 10 années-lumière et sa voisine à 500 années-lumière. Elles ne sont pas liées physiquement, elles sont juste sur la même ligne de visée depuis la Terre."
+  },
+  {
+    "id": 35,
+    "titre": "L'étoile polaire",
+    "texte": "À cause de la \"précession des équinoxes\", l'axe de la Terre oscille lentement comme une toupie. Actuellement, il pointe vers l'étoile Polaris. Mais il y a 5 000 ans, l'étoile polaire était Thuban (dans la constellation du Dragon), et dans 12 000 ans, ce sera la très brillante Véga."
+  },
+  {
+    "id": 36,
+    "titre": "Spoutnik 1",
+    "texte": "Spoutnik 1 (1957), le premier satellite jamais lancé, n'était pas plus gros qu'un ballon de basket avec quatre antennes. Il ne faisait que \"biper\". Mais ce simple \"bip\" a déclenché la course à l'espace et terrifié les États-Unis, car il a été lancé par la Russie, en pleine guerre froide."
+  },
+  {
+    "id": 37,
+    "titre": "Le couvercle de plaque d'égout",
+    "texte": "En 1957, lors d'un test nucléaire souterrain américain (Opération Plumbbob), une plaque en acier de 900 kg qui scellait le puits a été éjectée par l'explosion. Filmée par une caméra haute vitesse sur une seule image, on estime sa vitesse à plus de 200 000 km/h (6 fois la vitesse de libération). On ne l'a jamais retrouvée : soit elle a brûlé dans l'atmosphère, soit elle est devenue, techniquement, le premier objet humain envoyé dans l'espace, avant Spoutnik !"
+  },
+  {
+    "id": 38,
+    "titre": "TON 618",
+    "texte": "TON 618 est un des plus énormes trous noirs connus. Sa masse est d'environ 66 milliards de masses solaires et ferait plusieurs fois la taille du Système solaire."
+  },
+  {
+    "id": 39,
+    "titre": "Stephenson 2-18",
+    "texte": "La plus grosse étoile connue. Si tu la mettais à la place du Soleil, elle engloutirait Mercure, Vénus, la Terre, Mars, Jupiter et Saturne. Son rayon est d'environ 2150 fois celui du Soleil. Si c'était un avion qui faisait le tour de cette étoile, le voyage durerait des centaines d'années."
+  },
+  {
+    "id": 40,
+    "titre": "Les comparaisons d'échelle",
+    "texte": "Si le Soleil était une balle de tennis, la Terre serait un grain de sable à quelques mètres, Jupiter serait une bille, et la Voie Lactée ferait la taille d'un continent. Si la Voie Lactée tenait dans toute la France, le Système solaire tiendrait largement dans un grain de poussière. Si la Terre avait la taille d'un ballon de basket, l'ISS orbiterait à 7mm de sa surface, la Lune serait à 7m, et Mars à 7km."
+  },
+  {
+    "id": 41,
+    "titre": "La composition de l'Univers",
+    "texte": "Toute la matière que l'on connaît (étoiles, galaxies, nébuleuses…) ne représente que 5% de l'Univers. Les 95% du cosmos restants sont inconnus : c'est de l'énergie sombre et de la matière noire."
+  }
+]

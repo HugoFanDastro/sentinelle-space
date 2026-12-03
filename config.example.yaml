@@ -1,0 +1,478 @@
+# Example configuration for a self-hosted Sentinelle instance.
+# Observer sites are fictitious placeholders; replace them with your own.
+# This file is an example, not a production configuration.
+# ============================================
+# Sentinelle Spatiale — Configuration générale
+# ============================================
+
+# --- Localisation ---
+lieux:
+  site_alpha:
+    nom: "Site Alpha"
+    latitude: 48.8566
+    longitude: 2.3522
+    rayon_km: 50
+  site_beta:
+    nom: "Site Beta"
+    latitude: 45.7640
+    longitude: 4.8357
+    rayon_km: 50
+
+# --- Rentrées P09-C2 (seuils opératoires, pas des constantes physiques) ---
+# Le corridor est un repère de compatibilité, pas une probabilité. Tous ces
+# paramètres sont provisoires et peuvent être ajustés sans migration.
+rentrees_alertes:
+  seuils:
+    corridor_km: 300
+    elevation_min_deg: 10
+    hauteur_soleil_max_deg: -6
+    altitude_min_km: 80
+    age_gp_max_h: 24
+    pas_s: 10
+    fenetre_max_min: 240
+    max_passages: 6
+  publication:
+    # Aucun objet n'est publié « parce que sa fenêtre est courte ». Cette
+    # liste explicite est le seul critère « objet remarquable » par défaut.
+    objets_remarquables: []
+  cycle_de_vie:
+    age_republication_h: 12
+    flux_max_messages: 30
+    notifications_par_objet_h: 1
+    notifications_par_cycle: 2
+
+# --- Seuils de déclenchement des alertes ---
+seuils:
+  aurores_kp_min: 7
+  # Alerte directe de vent solaire rapide (ACE SWEPAM) : un seul message
+  # par épisode, retour sous le seuil bas avec hystérésis avant de réarmer.
+  aurores_vent_rapide_kms: 600
+  aurores_vent_rapide_hysteresis_kms: 50
+  aurores_vent_rapide_retombe_min: 30
+  geocroiseurs_distance_max_lunaire: 1.0  # en distances Terre-Lune
+  ciel_du_jour_magnitude_max: 15
+  ciel_du_jour_nb_objets: 3  # nombre d'objets max mis en avant
+
+# --- Paliers de rappel avant un événement ---
+paliers:
+  lancements:
+    - "7j"
+    - "1j"
+    - "T-15min"
+  eclipses_transits:
+    - "1an"
+    - "1mois"
+    - "7j"
+    - "1j"
+    - "T-15min"
+  meteores_cometes:
+    - "matin"  # annonce unique à 09:00 Paris le jour J, nuit à venir
+
+# --- Horaires des messages récurrents ---
+horaires:
+  ciel_du_jour: "00:00"
+  recap_hebdo: "21:00"
+
+# --- Catégories d'événements et sous-catégories ---
+categories:
+  lancements:
+    color: 0xff6b35
+    emoji: "🚀"
+    # Retour 08/10 : liserai par OPÉRATEUR de vol — SpaceX noir, ESA bleu
+    # foncé, Roscosmos violet, NASA bleu clair, Blue Origin orange,
+    # agences asiatiques (Chine/Japon/Corée/Inde…) marron, autres gris.
+    # Overrides ponctuels : T-15min rouge, 1j orange, report JAUNE,
+    # résultat vert (succès) / rouge (échec) — posés dans le code.
+    sub_categories:
+      spacex:
+        color: 0x000000
+        emoji: "🚀"
+      esa:
+        color: 0x003DA5
+        emoji: "🚀"
+      roscosmos:
+        color: 0x8A2BE2
+        emoji: "🚀"
+      nasa:
+        color: 0x5DA9E9
+        emoji: "🚀"
+      blue_origin:
+        color: 0xFF8C00
+        emoji: "🚀"
+      asie:
+        color: 0x8B4513
+        emoji: "🚀"
+      ariane:
+        color: 0xFF6B35
+        emoji: "🚀"
+      autre:
+        color: 0x808080
+        emoji: "🚀"
+  missions:
+    color: 0x1e90ff
+    emoji: "🛰️"
+    sub_categories:
+      nasa:
+        color: 0x0B3D91
+        emoji: "🛰️"
+      spacex:
+        color: 0x000000
+        emoji: "🛰️"
+      esa:
+        color: 0x003DA5
+        emoji: "🛰️"
+      autre:
+        color: 0x808080
+        emoji: "🛰️"
+
+  eclipses:
+    color: 0x2c2c2c
+    emoji: "🌑"
+    sub_categories:
+      soleil:
+        color: 0xFDB813
+        emoji: "☀️"
+      lune:
+        color: 0xC0C0C0
+        emoji: "🌙"
+
+  transits:
+    color: 0x8B4513
+    emoji: "🔭"
+    sub_categories:
+      mercure:
+        color: 0x8C7853
+        emoji: "☿️"
+      venus:
+        color: 0xFFC649
+        emoji: "♀️"
+
+  aurores:
+    color: 0x00FF00
+    emoji: "✨"
+    sub_categories:
+      aurore_boreale:
+        color: 0x00FF7F
+        emoji: "🌌"
+      aurore_australe:
+        color: 0x00FF7F
+        emoji: "🌌"
+
+  meteores:
+    color: 0xFFD700
+    emoji: "☄️"
+    sub_categories:
+      pluie_principale:
+        color: 0xFFA500
+        emoji: "☄️"
+      pluie_secondaire:
+        color: 0xFFD700
+        emoji: "☄️"
+
+  cometes:
+    color: 0x87CEEB
+    emoji: "🌠"
+    sub_categories:
+      observable:
+        color: 0x00BFFF
+        emoji: "🌠"
+      autre:
+        color: 0x87CEEB
+        emoji: "🌠"
+
+  geocroiseurs:
+    color: 0xFF4500
+    emoji: "🪨"
+    sub_categories:
+      approche_proche:
+        color: 0xFF6347
+        emoji: "🪨"
+      rentree_atmospherique:
+        color: 0xEF4444
+        emoji: "🛬"
+      autre:
+        color: 0xFF8C00
+        emoji: "🪨"
+
+  anecdotes:
+    # 09/10 : les transmissions cosmiques ont leur salon dédié — la
+    # catégorie devient une identité à part entière (author, couleur, réf
+    # ANE-…), au lieu d'emprunter celle de ciel_du_jour.
+    color: 0x6A5ACD
+    emoji: "🌌"
+
+  ciel_du_jour:
+    color: 0x87CEEB
+    emoji: "👁️"
+    sub_categories:
+      observation_facile:
+        color: 0x00FF00
+        emoji: "✅"
+      observation_difficile:
+        color: 0xFFFF00
+        emoji: "⚠️"
+
+  exoplanetes:
+    color: 0x4B0082
+    emoji: "🪐"
+    sub_categories:
+      decouverte:
+        color: 0x8A2BE2
+        emoji: "🪐"
+      autre:
+        color: 0x4B0082
+        emoji: "🪐"
+
+  cosmos_violent:
+    color: 0x8B0000
+    emoji: "💥"
+    sub_categories:
+      ondes_gravitationnelles:
+        color: 0xB22222
+        emoji: "💥"
+      supernovae:
+        color: 0xFF4500
+        emoji: "💥"
+      novae:
+        color: 0xFF6347
+        emoji: "💥"
+      sursauts_gamma:
+        color: 0xDC143C
+        emoji: "💥"
+
+  apod:
+    color: 0x191970
+    emoji: "🖼️"
+    sub_categories:
+      image:
+        color: 0x191970
+        emoji: "🖼️"
+      video:
+        color: 0x483D8B
+        emoji: "🎬"
+
+  logs:
+    color: 0x2F4F4F
+    emoji: "⚙️"
+    sub_categories:
+      erreurs:
+        color: 0x8B0000
+        emoji: "⚙️"
+
+  recap_hebdo:
+    color: 0x9370DB
+    emoji: "📋"
+    sub_categories:
+      resume:
+        color: 0x9370DB
+        emoji: "📋"
+
+# --- Filtres missions / lancements ---
+# Retour utilisateur 02/10 (cf. ufotinik.com) : TOUS les lancements sont
+# annoncés (Starlink compris) — ces filtres ne sont plus appliqués par le
+# module (cf. launch_service.filtrer_lancements) ; gardés pour historique.
+filtres:
+  acteurs_lancements:
+    - "SpaceX"
+    - "NASA"
+    - "Ariane"
+    - "Arianespace"
+  exclure_starlink: false
+  inclure_kourou_tout: true
+  observation_instrument: "Vespera II"
+  magnitude_max_observation: 15
+
+# ========================================
+# AVATARS - URLs des images Discord
+# ========================================
+avatars:
+  lancements: "https://cdn.discordapp.com/avatars/1553527170603950144/a0717b154d0b4f8076b5ef46a41d2c7f.png"
+  missions: "https://cdn.discordapp.com/avatars/1000000000000000008/b1ce81560cd773c8d2e21da2f965521e.png"
+  exoplanetes: "https://cdn.discordapp.com/avatars/1000000000000000009/2a682f218752dd862be83cf7ddc6a90b.png"
+  cosmos_violent: "https://cdn.discordapp.com/avatars/1000000000000000010/2a172d8b491ae2d3e7b574b9f623157e.png"
+  cometes: "https://cdn.discordapp.com/avatars/1000000000000000011/a6a44e7c9a02a795ec3e05e8527057f5.png"
+  meteores: "https://cdn.discordapp.com/avatars/1000000000000000012/702e3d7f5c9425cef80605baa385df9a.png"
+  eclipses: "https://cdn.discordapp.com/avatars/1000000000000000013/a838973d74f048752189258d4fa468c3.png"
+  transits: "https://cdn.discordapp.com/avatars/1553528371684573264/349028bdac81703f15a5b2913af99d9a.png"
+  aurores: "https://cdn.discordapp.com/avatars/1553528569303539772/e4c5975742ec52d4f87dada83aa9bc40.png"
+  geocroiseurs: "https://cdn.discordapp.com/avatars/1553528686534332608/899740d3ee7b51a732ded8d279a52c85.png"
+  apod: "https://cdn.discordapp.com/avatars/1553528824946368522/e6266f73b0191c2f2327375463f0076d.png"
+  ciel_du_jour: "https://cdn.discordapp.com/avatars/1553528942030225498/39c6ba9f937247e5f636c7af15ee6d66.png"
+  # Webhook public 🏅-niveaux (20/11) : PP du bot, logo satellite.
+  niveaux: "https://cdn.discordapp.com/avatars/1571241641057059017/6abf10a2dc3da694fdb372e087226f6a.png"
+  # Anecdotes : avatar à créer par Hugo sur le webhook du salon dédié —
+  # en attendant, None (pas d'avatar posé sur l'author).
+  # anecdotes: "https://cdn.discordapp.com/avatars/XXXX/....png"
+  logs: "https://cdn.discordapp.com/avatars/1553529107847847986/7cc089dbd634a7787ae77f8ff05ff456.png"
+
+# --- Émojis personnalisés du serveur public ---
+# Mentions Discord `<:radar_...:id>` utilisées dans la description des
+# cartes (bandeau SIGNAL, tête de carte), du journal public, du récap
+# hebdo des niveaux et de la première ligne des sections du digest.
+# Discord ne rend PAS les custom emojis dans
+# `author.name`, `title` ni `field.name` : ne pas les y mettre, ils
+# s'afficheraient en `<:radar_...>` littéral. Discord ne permet pas non
+# plus de remplacer l'image d'un émoji : une recréation change l'ID,
+# mettre cette table à jour (scripts/generer_emojis_radar.py).
+emojis_publics:
+  sentinelle: "<:radar_sentinelle:1573311374195564695>"
+  lancements: "<:radar_lancements:1573311380260655175>"
+  missions: "<:radar_missions:1573311386568884316>"
+  cometes: "<:radar_cometes:1573311393351081984>"
+  meteores: "<:radar_meteores:1573311400216891412>"
+  eclipses: "<:radar_eclipses:1573311406735106131>"
+  geocroiseurs: "<:radar_geocroiseurs:1573311413412429874>"
+  exoplanetes: "<:radar_exoplanetes:1573316279991926854>"
+  aurores: "<:radar_aurores:1573316284135772342>"
+  transits: "<:radar_transits:1573316288129007757>"
+  cosmos_violent: "<:radar_cosmos:1573311419494043701>"
+  apod: "<:radar_apod:1573311426813100202>"
+  recap: "<:radar_recap:1573316292071399515>"
+  anecdotes: "<:radar_anecdotes:1573316296052056114>"
+
+# --- Planification des tâches récurrentes ---
+scheduler:
+  lancements:
+    frequency: "*/10 * * * *"  # toutes les 10 min — T-15min précis, reports détectés vite ; résultat du tir finalisé DEPUIS la liste (fix 02/10 : endpoint détail LL2 = fallback backoffé 30 min)
+    enabled: true
+  missions:
+    frequency: "0 */3 * * *"  # Toutes les 3h — budget API 03/10 : 2 flux RSS, pire cas (4 retries) = 80 req/j sur un plafond opérationnel de 120 → 67 %, marge tenue (audit sentinelle/core/budget_api.py)
+    enabled: true
+  exoplanetes:
+    frequency: "0 3,15 * * *"  # 3h et 15h tous les jours
+    enabled: true
+  cosmos_violent:
+    frequency: "0 6,18 * * *"  # 6h et 18h tous les jours
+    enabled: true
+  cometes:
+    frequency: "0 */3 * * *"  # Toutes les 3h — budget API 03/10 : 1 sbdb_query COMPLET (limit 5000) par cycle, pire cas (4 retries) = 40 req/j sur 80 → 50 % ; le suivi des magnitudes ne bouge pas à cette échelle
+    enabled: true
+  meteores:
+    frequency: "0 8,21 * * *"  # 8h (échéances nocturnes) + 21h
+    enabled: true
+  eclipses:
+    frequency: "0 */3 * * *"  # toutes les 3h — calcul local gratuit, paliers jamais ratés
+    enabled: true
+  transits:
+    frequency: "0 */2 * * *"  # budget API 03/10 : 2 stations, cache TLE 3 h → le cron horaire ne servait qu'à re-contrôler 2 TLE déjà en cache (12 req/j pour un plafond opérationnel de 100). Le palier H-1 ne dépend PAS du cron : réveils one-shot à l'échéance exacte (§11 bis)
+    enabled: true
+  aurores:
+    frequency: "*/5 * * * *"  # retour 10/10 : cadence tempête (suivi quasi temps-réel). Budget : 8 requêtes NOAA par cycle (Kp forecast + Kp 1-min + GOES X-rays + protons GOES ≥10 MeV + ACE SWEPAM + ACE MAG + alertes SWPC + prévision 3 jours) ≈ 2 300 req/j — SWPC est un service public sans plafond documenté ni clé ; les alertes restent par ÉPISODE (anti-spam par clé), la haute cadence sert au suivi d'épisode en cours
+    enabled: true
+  geocroiseurs:
+    frequency: "*/30 * * * *"  # budget API 03/10 : 1 cad.api par cycle ; à */15 le pire cas (4 retries) montait à 480 req/j pour un plafond opérationnel de 400 → marge FRANCHÉE. Le palier T-15min ne dépend pas du cron (réveil one-shot à l'échéance exacte, fix 01/10) : on perd au pire 15 min de réactivité sur l'ALERTE DE DÉTECTION, pas sur le rappel
+    enabled: true
+  atmosphere:
+    # Défense planétaire (08/10) : 5 min — Scout recalcule toutes les
+    # quelques minutes et une porte d'impact se confirme en HEURES.
+    # Fireball est analysé dans le même cycle (fenêtre 48 h,
+    # anti-doublon à la seconde). 1 requête Scout + 1 requête Fireball
+    # par cycle (déclaré dans sentinelle/core/budget_api.py).
+    frequency: "*/5 * * * *"
+    enabled: true
+  rentrees:
+    # Space-Track TIP (22/11, réduit le 24/11) : une seule carte par objet,
+    # au premier cycle sous 6 h. Les paliers T-24 h puis T-1 h faisaient
+    # trois messages par objet — 11 alertes le 24/11 pour 6 objets, en
+    # majorité des Starlink. Sous 12 h d'une rentrée, le module programme
+    # lui-même un one-shot toutes les 10 min (réarmé au boot), sans cron
+    # */10 permanent : le quota Space-Track est de 30 req/min et 300 req/h.
+    # Un cycle = login + TIP + logout (3 req), plus GP ≤1/h et SATCAT
+    # ≤1/cycle ; les confirmations critiques sont plafonnées à 4/cycle et
+    # les suivantes restent en file (aucune perte).
+    frequency: "5 * * * *"
+    enabled: true
+  apod:
+    # 07h30 Paris : la NASA publie l'APOD du jour a 00h00 Eastern, soit
+    # 06h00 Paris (05h00 ou 07h00 pendant les semaines de decalage DST
+    # US/UE). 07h30 laisse 30 min de marge au pire cas.
+    # Bizarrerie observee le 25/10 : meme ces marges ont une limite — le
+    # post WP du jour n'existait pas encore au moment du cron. Le module
+    # eplingle alors la date du jour et remonte l'echec vers sa chaine de
+    # retry (15 min x 24) au lieu de sauter la veille en silence — cf.
+    # sentinelle/modules/apod/main.py (fix 25/10).
+    # Retour 25/11 : un 429 Gemini ne publie plus la carte sans texte
+    # francais — chaine dediee 45 min x 27 (~20 h), l'image part en
+    # francais plus tard avec sa note de retard (« francais ou rien »).
+    # Retour 26/11 : un 503 Gemini suit la MEME chaine bornee (l'ancienne
+    # exception partait toutes les 10 min, sans plafond, avec un avis
+    # #logs a chaque essai).
+    frequency: "30 7 * * *"
+    enabled: true
+  ciel_du_jour:
+    frequency: "0 0 * * *"  # Minuit tous les jours (comme dans horaires)
+    enabled: true
+  actus:
+    frequency: "0 20 * * *"  # 20h — journal spatial quotidien (choix utilisateur 29/09)
+    enabled: true
+  surveillance_flux:
+    # Retour 18/11 : les URLs ESA mortes (404) n'ont été découvertes qu'au
+    # boot. Contrôle dédié toutes les 6 h + contrôle immédiat au boot
+    # (thread non bloquant) ; alerte #logs si 404, flux vide ou réseau KO.
+    frequency: "0 */6 * * *"
+    enabled: true
+  veille:
+    frequency: "0 10,22 * * *"  # 10h/22h Paris — battement de cœur quotidien dans #logs : prouve que la Sentinelle tourne (demande 01/10 : le silence doit SIGNIFIER quelque chose)
+    enabled: true
+  anecdotes:
+    frequency: "0 7 * * *"  # 7h00 — transmission cosmique quotidienne (module Bot Anecdotes)
+    enabled: true
+  anecdotes_notes:
+    frequency: "45 6 * * *"  # 6h45 Paris — cueillette des réactions ⭐1-5 de la veille → notes + rapport quotidien #logs (demande 02/10 ; le cycle 7h ne refait pas si déjà fait)
+    enabled: true
+  quiz:
+    # Banque de questions (17/11) : la commande /quiz ne fait AUCUN appel
+    # Gemini. Ce job quotidien complète la banque quand elle descend sous
+    # SEUIL_REAPPRO, avant que les membres ne lancent leur quiz du matin.
+    frequency: "30 6 * * *"
+    enabled: true
+  diffusion_publique:
+    # Serveur COMMUNAUTAIRE (05/11) : digest HEBDO du dimanche 20h, construit
+    # depuis la base locale — aucun appel API. ACTIVÉ le 07/11 : le
+    # webhook WEBHOOK_PUBLIC_RECAP est renseigné dans le .env
+    # (procédure complète : INTEGRATION_SERVEUR_PUBLIC.md).
+    # Décision 05/11 : digest HEBDOMADAIRE le dimanche 20h, et seulement
+    # l'ESSENTIEL — un message trop long ne serait pas lu.
+    frequency: "0 20 * * 0"
+    enabled: true
+
+  recap_changements:
+    # Serveur COMMUNAUTAIRE (18/11) : point d'étape dans #recaps. Toutes
+    # les heures, relit les commits `feat(public):` non encore annoncés et publie
+    # un seul embed court ; les `fix:`/`refactor:` restent silencieux.
+    # Premier passage : les ajouts des 7 derniers jours. Aucun appel API
+    # (Git local + webhook public), donc aucun budget à déclarer.
+    frequency: "0 * * * *"
+    enabled: true
+
+  diffusion_temps_reel:
+    # Serveur COMMUNAUTAIRE (05/11) : second consommateur de posted_messages,
+    # un message par salon public au fil de l'eau. Aucun appel API (curseur
+    # persistant). ACTIVÉ le 07/11 : les webhooks publics sont renseignés.
+    # Demande 10/11 : passage à chaque minute — le délai public ne dépend
+    # plus du tick de 5 min, et cette lecture BDD ne consomme aucun quota.
+    frequency: "* * * * *"
+    enabled: true
+
+  journal_public:
+    # Serveur COMMUNAUTAIRE (15/11) : journal de bord EXCLUSIF du #logs
+    # public, à 22h05. Il ne recopie PAS le #logs privé : il compte les
+    # messages réellement publiés sur le public aujourd'hui, leur répartition
+    # par salon et l'état du pont temps réel. BDD seule, zéro appel API.
+    frequency: "5 22 * * *"
+    enabled: true
+  anecdotes_public:
+    # Transmission cosmique PROPRE au serveur communautaire : pool séparé
+    # initialisé avec les 42 graines, rotation locale, ZÉRO appel Gemini.
+    # Décision 05/11 : UNE par SEMAINE (lundi 7h) sur le public — pas une
+    # par jour comme le privé. Verrou `derniere_semaine` (semaine ISO).
+    frequency: "0 7 * * 1"
+    enabled: true
+  niveaux_hebdo:
+    # Serveur COMMUNAUTAIRE (14/11) : récap du lundi matin, semaine ISO
+    # précédente — top 10 général + top 5 des gains de la semaine. Lecture
+    # BDD seule, publiée dans 🏅-niveaux via WEBHOOK_PUBLIC_NIVEAUX.
+    frequency: "0 9 * * 1"
+    enabled: true
+  # NB : pas de recap_hebdo — le récap hebdo (5.1) a été fusionné dans le
+  # récap quotidien 3.6 ; un job sans module ferait une erreur à chaque tick.

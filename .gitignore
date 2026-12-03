@@ -1,0 +1,60 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.local.example
+dev.env
+config.yaml
+config.local.yaml
+secrets/
+.ssh/
+*.secret
+*.p12
+
+# Keys and encrypted material
+*.key
+*.pem
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.bundle
+*.kdbx
+
+# Runtime data and databases
+data/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+sentinelle.db*
+sauvegardes/
+backups/
+
+# Caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test and release artefacts
+*.diff
+*.status
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/

@@ -1,0 +1,3 @@
+# Lanceurs Windows : cmd.exe attend des fins de ligne CRLF au checkout.
+# Les blobs restent normalisés en LF ; aucun BOM n'est ajouté.
+*.cmd text eol=crlf
