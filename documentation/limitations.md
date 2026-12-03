@@ -68,8 +68,13 @@ The candidate is not a release and does not promise a release date.
   Their exclusion is documented and does not weaken the private suite.
 - A complete run of the public suite is not part of the quick-start path
   and is not claimed as passed in this documentation.
-- Continuous integration is prepared in the candidate; its results are not
-  evidence that every optional integration works.
+- Six tests in `tests/test_aurores.py` are known to fail because they exercise
+  live NOAA/network paths without a full mock. They are excluded from the
+  targeted CI selection and listed here rather than hidden; they do not block
+  the publication checks, but they are not evidence that every aurora path is
+  correct.
+- Continuous integration runs the targeted checks on GitHub Actions. A green
+  run is not evidence that every optional integration works.
 
 ### Community layer
 

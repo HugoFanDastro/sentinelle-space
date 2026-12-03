@@ -12,8 +12,9 @@ it contains the application, its synthetic tests, an example configuration and
 the public documentation. It contains no production configuration, no private
 history, no webhook URL, no API key and no real community identifier.
 
-> **Status: pre-publication candidate.** There is no tagged release yet.
-> Publication and hosted distribution require a separate maintainer decision.
+> **Status: public open-source release (December 2026).** There is no tagged
+> release yet. The service is operated as a single-node private deployment;
+> this repository is the public source, documentation and issue tracker.
 
 ## Objectives
 

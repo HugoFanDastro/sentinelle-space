@@ -44,9 +44,9 @@
       "source": "template:NOTICE"
     },
     {
-      "bytes": 15628,
+      "bytes": 15703,
       "path": "README.md",
-      "sha256": "e83619bf03b83a87f6f9cd22b063e1f591f537f96badb176de127aaa3c3967d2",
+      "sha256": "445236faf196ebfcf722b6a0a28b80e356b53346d2642362c34e3eb3578b8956",
       "source": "template:README.md"
     },
     {
@@ -92,9 +92,9 @@
       "source": "documentation/installation.md"
     },
     {
-      "bytes": 6431,
+      "bytes": 6764,
       "path": "documentation/limitations.md",
-      "sha256": "bd5ba48de45970d939817664163a72d8574694ca7b9229a61948d2cab3308e86",
+      "sha256": "924586aef0a09b793f1c235eb660fb00043fab3cc5479bd0e9f569c6c2320979",
       "source": "documentation/limitations.md"
     },
     {
@@ -1744,5 +1744,5 @@
   ],
   "policy_sha256": "871b490c7cce9200566690023f0678386807c5d609ba2cf153cb5524699f5d30",
   "schema": 1,
-  "source_commit": "f29f7e469eecaef78ae04c7c99edc969fb780354"
+  "source_commit": "45f38c2b525bd67a7cbaaf6e90cd897a77a8f6c3"
 }
