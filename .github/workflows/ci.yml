@@ -100,10 +100,13 @@ jobs:
       - name: Check the publishable perimeter
         run: |
           python - <<'PY'
+          import subprocess
           import sys
           from pathlib import Path
 
-          root = Path(".")
+          tracked = subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          ).decode("utf-8").split("\0")
           forbidden_dirs = {
               "docs", "scripts", "deploy", "config", "assets",
               "publication", "tools", ".cache",
@@ -117,9 +120,12 @@ jobs:
               ".key", ".pem", ".p12", ".log",
           }
           problems = []
-          for path in sorted(root.rglob("*")):
-              if not path.is_file() or path.parts[0] == ".git":
+          # The published perimeter is the tracked tree: build artefacts and
+          # ignored local files created by earlier steps are not published.
+          for name in sorted(tracked):
+              if not name:
                   continue
+              path = Path(name)
               if path.parts[0] in forbidden_dirs:
                   problems.append(f"forbidden directory: {path}")
               if path.name in forbidden_names:
