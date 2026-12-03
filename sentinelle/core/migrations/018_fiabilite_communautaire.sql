@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS annonces_niveaux (
     tentatives INTEGER NOT NULL DEFAULT 1,
     message_id TEXT,
     derniere_erreur TEXT,
+    -- Retry-After explicite de Discord (secondes), respecté avant reprise.
+    retry_apres REAL,
     date_creation TEXT NOT NULL,
     date_maj TEXT NOT NULL,
     UNIQUE(environnement, user_id, niveau)

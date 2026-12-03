@@ -1255,6 +1255,9 @@ class BoutonQuiz(discord.ui.Button):
                 )
         except Exception:
             recompenses_event = []
+        recompenses_event = [
+            r for r in recompenses_event if not r.get("reparation")
+        ]
         if recompenses_event:
             texte += "\n🎪 " + " · ".join(
                 f"**{r['evenement']['nom']}** (+{r['gagne']} XP, +{r['eclats']} ✨)"

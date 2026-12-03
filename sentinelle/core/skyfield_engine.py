@@ -7,8 +7,9 @@ Utilisé par les modules de calcul : éclipses (3.2), météores (3.3), comètes
 (3.4), transits (3.5), ciel du soir (3.6).
 
 Tout est calculé en UTC, converti en heure de Paris uniquement à l'affichage
-(règle specs 8). Les lieux de calcul viennent du config.yaml
-(Site Alpha / Site Beta par défaut).
+(règle specs 8). Les lieux de calcul viennent du config.yaml : les clés
+historiques ``site_alpha``/``site_beta`` restent prioritaires en production,
+sinon les deux premiers sites déclarés sont utilisés.
 """
 
 import logging

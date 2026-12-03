@@ -56,7 +56,7 @@ ENVOI_ECHEC = "echec"
 
 
 def _publier(payload: dict) -> bool:
-    statut, _ = _publier_statut(payload)
+    statut, _, _ = _publier_statut(payload)
     return statut == ENVOI_ENVOYEE
 
 
@@ -67,24 +67,45 @@ def _url_attente(url: str) -> str:
     return url + ("&" if "?" in url else "?") + "wait=true"
 
 
-def _publier_statut(payload: dict) -> tuple[str, str | None]:
+def _retry_apres(reponse) -> float | None:
+    """Délai imposé par Discord, en secondes, sans jamais lever."""
+    valeur = None
+    try:
+        donnees = reponse.json()
+        if isinstance(donnees, dict):
+            valeur = donnees.get("retry_after")
+    except Exception:
+        valeur = None
+    if valeur is None:
+        try:
+            valeur = (getattr(reponse, "headers", {}) or {}).get("Retry-After")
+        except Exception:
+            valeur = None
+    try:
+        return max(0.0, float(valeur)) if valeur is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _publier_statut(payload: dict) -> tuple[str, str | None, float | None]:
     """Publie et qualifie le résultat, sans transformer un doute en échec.
 
     - 200/204 : livré, avec l'identifiant quand Discord le renvoie ;
     - 400/401/403/404 : refus définitif, aucune reprise automatique ;
     - 408/429/5xx, timeout, réseau ou corps illisible : incertain. Le
       message est peut-être parti : l'appelant ne doit jamais republier
-      immédiatement.
+      immédiatement. Pour un 429, le `Retry-After` est renvoyé afin que le
+      marqueur ne retente pas avant l'échéance imposée.
     """
     url = webhook()
     if not url:
         logger.info("WEBHOOK_PUBLIC_NIVEAUX absent — message de niveau ignoré")
-        return ENVOI_ECHEC, None
+        return ENVOI_ECHEC, None, None
     try:
         reponse = requests.post(_url_attente(url), json=payload, timeout=10)
     except Exception as exc:
         logger.error("Message de niveau impossible : %s", exc)
-        return ENVOI_INCERTAINE, None
+        return ENVOI_INCERTAINE, None, None
     if reponse.status_code in (200, 204):
         identifiant = None
         try:
@@ -93,22 +114,23 @@ def _publier_statut(payload: dict) -> tuple[str, str | None]:
                 identifiant = str(donnees.get("id") or "") or None
         except Exception:
             pass
-        return ENVOI_ENVOYEE, identifiant
+        return ENVOI_ENVOYEE, identifiant, None
     if 400 <= reponse.status_code < 500 and reponse.status_code not in (408, 429):
         logger.error(
             "Message de niveau refusé par Discord (HTTP %s)",
             reponse.status_code,
         )
-        return ENVOI_ECHEC, None
+        return ENVOI_ECHEC, None, None
+    attente = _retry_apres(reponse) if reponse.status_code == 429 else None
     logger.error(
-        "Message de niveau incertain (HTTP %s) — aucune republication "
-        "immédiate",
-        reponse.status_code,
+        "Message de niveau incertain (HTTP %s, retry_after=%s) — aucune "
+        "republication immédiate",
+        reponse.status_code, attente,
     )
-    return ENVOI_INCERTAINE, None
+    return ENVOI_INCERTAINE, None, attente
 
 
-def _publier_niveaux_statut(payload: dict) -> tuple[str, str | None]:
+def _publier_niveaux_statut(payload: dict) -> tuple[str, str | None, float | None]:
     """Ajoute la PP du bot au payload, puis publie avec qualification."""
     if AVATAR_NIVEAUX:
         payload["avatar_url"] = AVATAR_NIVEAUX
@@ -143,12 +165,13 @@ def annoncer_niveau_statut(
     titre: str | None = None,
     role: str | None = None,
     role_change: bool = True,
-) -> tuple[str, str | None]:
-    """Félicite publiquement un membre et retourne `(statut, message_id)`.
+) -> tuple[str, str | None, float | None]:
+    """Félicite un membre et retourne `(statut, message_id, retry_after)`.
 
     Le statut permet à l'appelant de distinguer une livraison confirmée
     d'une livraison incertaine : une réponse ambiguë ne doit jamais être
-    traitée comme un échec autorisant une republication immédiate.
+    traitée comme un échec autorisant une republication immédiate. Le
+    troisième élément porte le `Retry-After` d'un 429, sinon `None`.
     """
     identifiant = str(user_id)
     return _publier_niveaux_statut({
@@ -174,7 +197,7 @@ def annoncer_niveau(user_id: str | int, nom: str | None, niveau: int,
     Conservée pour les appelants qui n'ont besoin que d'un booléen ; le
     chemin des paliers utilise `annoncer_niveau_statut`.
     """
-    statut, _ = annoncer_niveau_statut(
+    statut, _, _ = annoncer_niveau_statut(
         user_id, nom, niveau, titre, role=role, role_change=role_change
     )
     return statut == ENVOI_ENVOYEE

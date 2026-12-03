@@ -2,8 +2,8 @@
 🛸 SENTINELLE SPATIALE — Module TRANSITS STATIONS (3.5.1 → 3.5.5)
 
 ISS (NORAD 25544) et Tiangong (48274) devant le Soleil ou la Lune,
-calculés TOPOCENTRIQUEMENT autour de Site Alpha et
-Site Beta. La bande de centralité ne fait que quelques km et passe
+calculés TOPOCENTRIQUEMENT autour des deux sites configurés. La bande de
+centralité ne fait que quelques km et passe
 RAREMENT exactement sur nos points — on la CHERCHE donc dans un rayon
 de 50 km (règle des 50 km des specs) et on donne le SPOT OPTIMAL où
 se placer, comme les transit-finders de référence.
@@ -45,6 +45,7 @@ import requests
 from sentinelle.core import continuite_discord as continuite
 from sentinelle.core import database as db
 from sentinelle.core.config import config as cfg
+from sentinelle.core.sites import cles_lieux, nom_lieu
 from sentinelle.core.discord_sender import discord_sender
 from sentinelle.core.embed_templates import transit_embed
 from sentinelle.core.ref_generator import ref_evenement
@@ -127,13 +128,9 @@ LIBELLES_PALIER = {
 
 CORPS = {"soleil": ("sun", SOL_TAILLE), "lune": ("moon", LUN_TAILLE)}
 
-LIEUX_CALCUL = ("site_alpha", "site_beta")
-
-NOMS_LIEUX = {
-    "site_alpha": "Site Alpha",
-    "montpellier": "Site Alpha",  # fiches héritées (ancien point)
-    "site_beta": "Site Beta",
-}
+def _lieux_calcul() -> tuple[str, ...]:
+    """Les deux premiers sites déclarés (``site_alpha``/``site_beta`` en prod)."""
+    return tuple(cles_lieux()[:2])
 
 DIRECTIONS_FR = ["nord", "nord-est", "est", "sud-est", "sud",
                  "sud-ouest", "ouest", "nord-ouest"]
@@ -337,7 +334,7 @@ def _detecter_transits_bruts(sat, eph, ts, t0, t1, corps, rayon_deg) -> list[dic
     Satellites terrestres : pas de .observe() (centre Terre ≠ barycentre
     SSB) — Skyfield impose le VECTEUR DIFFÉRENCE sat - topos.
     """
-    latlons = {k: get_lieu(k) for k in LIEUX_CALCUL}
+    latlons = {k: get_lieu(k) for k in _lieux_calcul()}
     topos = {k: eph["earth"] + latlons[k] for k in latlons}
     diffs = {k: sat - latlons[k] for k in latlons}
     nb_points = int((t1.tt - t0.tt) * 86400 / SCAN_PAS_SEC) + 1
@@ -581,7 +578,7 @@ def _spot_proche_zone(sat, eph, ts, corps, t_pic: datetime) -> dict | None:
     transit retenu). Retourne {'t', 'spot', 'dist_km'} ou None.
     """
     lieux = [(k, cfg.LIEUX[k]["latitude"], cfg.LIEUX[k]["longitude"])
-             for k in LIEUX_CALCUL]
+             for k in _lieux_calcul()]
 
     def _eval(t_c: datetime) -> dict | None:
         spot = _trouver_spot(sat, eph, ts, corps, t_c)
@@ -678,7 +675,7 @@ def _transits_station(station: dict, cible: str, fenetre: tuple[datetime, dateti
 
         # Distance + direction depuis chaque point d'attache vers le spot
         distances = {}
-        for cle in LIEUX_CALCUL:
+        for cle in _lieux_calcul():
             infos = cfg.LIEUX[cle]
             km, direction = _distance_et_direction(
                 infos["latitude"], infos["longitude"], spot["lat"], spot["lon"]
@@ -731,9 +728,9 @@ def _transits_station(station: dict, cible: str, fenetre: tuple[datetime, dateti
 # ══════════════════════════════════════════════════════════════════
 
 def config_nom_lieu(cle: str) -> str:
-    """Nom humain du lieu (les fiches héritées 'montpellier' désignent
-    le même point : coordonnées remplacées par Site Alpha)."""
-    return NOMS_LIEUX.get(cle, cle)
+    """Nom humain du lieu configuré (les fiches héritées 'montpellier'
+    désignent le même point que le site principal historique)."""
+    return nom_lieu(cle)
 
 
 def _date_txt(pic: datetime) -> str:

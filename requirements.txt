@@ -1,10 +1,8 @@
-# Verrou runtime de production (64 paquets épinglés).
-# Outils de test/développement : requirements-dev.txt (70 paquets).
-# Validation locale : Python 3.12.10. Production : Python 3.10.12
-# (EOL upstream 01/10/2026 ; paquet Ubuntu 22.04 maintenu jusqu'en 05/2027).
-# Python 3.14 non supporté : NumPy 2.2.6 n'a pas de wheel cp314.
-# Installation : python -m pip install --only-binary=:all: -r requirements.txt
-# Vérification : python scripts/verifier_environnement.py
+# Runtime lock: 64 pinned packages.
+# Test/development tools: requirements-dev.txt.
+# Validated with Python 3.10 and 3.12. Python 3.14 is not supported because
+# NumPy 2.2.6 has no cp314 wheel.
+# Install with: python -m pip install --only-binary=:all: -r requirements.txt
 aiohappyeyeballs==2.7.1
 aiohttp==3.14.3
 aiosignal==1.4.0

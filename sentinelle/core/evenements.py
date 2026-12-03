@@ -390,8 +390,9 @@ def verifier_et_recompenser(
     )
     if etat.get("doublon"):
         # Crédit présent mais réclamation absente (coupure entre les deux
-        # écritures) : réparer la ligne sans re-verser ni annoncer. Sans
-        # cette réparation, le rôle d'événement ne serait jamais attribué.
+        # écritures) : réparer la ligne sans re-verser ni annoncer, puis
+        # rendre un marqueur pour que l'appelant réattribue le rôle
+        # (contre-expertise P10-B, 03/12/2026).
         conn = db.get_connection()
         try:
             conn.execute(
@@ -409,7 +410,7 @@ def verifier_et_recompenser(
             conn.commit()
             logger.warning(
                 "Événement %s : réclamation réparée pour %s sans "
-                "re-versement ; rôle éventuel à vérifier",
+                "re-versement ; rôle à réattribuer",
                 cible["id"], user_id,
             )
         except Exception:
@@ -420,7 +421,14 @@ def verifier_et_recompenser(
             )
         finally:
             conn.close()
-        return []
+        return [{
+            "evenement": cible,
+            "gagne": 0,
+            "eclats": 0,
+            "role_id": cible.get("role_id"),
+            "role_nom": cible.get("role_nom"),
+            "reparation": True,
+        }]
     conn = db.get_connection()
     try:
         curseur = conn.execute(

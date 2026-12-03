@@ -187,6 +187,105 @@ def test_bail_expire_passe_en_incertain_sans_republication():
     assert annonces_niveaux.etat("prod", "u3", 4)["statut"] == "incertaine"
 
 
+def test_finalisation_tardive_ne_touche_pas_une_reservation_plus_recente():
+    """Le résultat d'une tentative expirée ne clôt pas la tentative suivante."""
+    decision, bail_a = annonces_niveaux.reserver_avec_bail(
+        "prod", "u4", 6, maintenant=T0
+    )
+    assert decision == annonces_niveaux.ANNONCER
+
+    # Bail expiré : la ligne passe en incertaine, sans nouvelle annonce.
+    assert (
+        annonces_niveaux.reserver(
+            "prod", "u4", 6,
+            maintenant=T0 + timedelta(seconds=annonces_niveaux.LEASE_EN_COURS_S + 1),
+        )
+        == annonces_niveaux.INCERTAINE
+    )
+    # Après le délai, une nouvelle réservation est ouverte.
+    decision, bail_b = annonces_niveaux.reserver_avec_bail(
+        "prod", "u4", 6,
+        maintenant=T0 + timedelta(
+            seconds=annonces_niveaux.LEASE_EN_COURS_S
+            + annonces_niveaux.DELAI_INCERTAIN_S + 2
+        ),
+    )
+    assert decision == annonces_niveaux.ANNONCER
+    assert bail_b != bail_a
+
+    # Le résultat tardif de la première tentative est ignoré.
+    annonces_niveaux.finaliser(
+        "prod", "u4", 6, "echec", bail=bail_a,
+        maintenant=T0 + timedelta(
+            seconds=annonces_niveaux.LEASE_EN_COURS_S
+            + annonces_niveaux.DELAI_INCERTAIN_S + 3
+        ),
+    )
+    etat = annonces_niveaux.etat("prod", "u4", 6)
+    assert etat["statut"] == annonces_niveaux.STATUT_EN_COURS
+    assert etat["tentatives"] == 2
+
+    annonces_niveaux.finaliser(
+        "prod", "u4", 6, "envoyee", message_id="m4", bail=bail_b,
+        maintenant=T0 + timedelta(
+            seconds=annonces_niveaux.LEASE_EN_COURS_S
+            + annonces_niveaux.DELAI_INCERTAIN_S + 4
+        ),
+    )
+    assert (
+        annonces_niveaux.etat("prod", "u4", 6)["statut"]
+        == annonces_niveaux.STATUT_ENVOYEE
+    )
+
+
+def test_retry_after_de_discord_prime_sur_le_delai_de_securite():
+    annonces_niveaux.reserver("prod", "u6", 8, maintenant=T0)
+    annonces_niveaux.finaliser(
+        "prod", "u6", 8, "incertaine", retry_apres=3600,
+        maintenant=T0 + timedelta(seconds=1),
+    )
+
+    assert (
+        annonces_niveaux.reserver(
+            "prod", "u6", 8,
+            maintenant=T0 + timedelta(
+                seconds=annonces_niveaux.DELAI_INCERTAIN_S + 2
+            ),
+        )
+        == annonces_niveaux.INCERTAINE
+    )
+    assert annonces_niveaux.etat("prod", "u6", 8)["retry_apres"] == 3600.0
+    assert (
+        annonces_niveaux.reserver(
+            "prod", "u6", 8, maintenant=T0 + timedelta(seconds=3602)
+        )
+        == annonces_niveaux.ANNONCER
+    )
+
+
+def test_un_429_transmet_le_retry_after_au_marqueur(monkeypatch):
+    class _Reponse:
+        status_code = 429
+        headers = {"Retry-After": "42"}
+
+        def json(self):
+            return {"retry_after": 3600, "global": False}
+
+    monkeypatch.setattr(
+        niveaux_public, "webhook",
+        lambda: "https://discord.com/api/webhooks/1/jeton",
+    )
+    monkeypatch.setattr(
+        niveaux_public.requests, "post", lambda *args, **kwargs: _Reponse()
+    )
+
+    statut, message_id, attente = niveaux_public.annoncer_niveau_statut(1, "Ada", 5)
+
+    assert statut == niveaux_public.ENVOI_INCERTAINE
+    assert message_id is None
+    assert attente == 3600.0
+
+
 def test_deux_evenements_simultanes_n_annoncent_qu_une_fois(monkeypatch):
     """Le marqueur tranche la course que la relecture du membre ne couvrait pas."""
     membre = _membre(90, roles=[SimpleNamespace(name="☄️ COMÈTES")])
@@ -264,7 +363,11 @@ def test_evenement_credite_sans_reclamation_est_repare_sans_recredit():
 
     recompenses = evenements.verifier_et_recompenser("ep", "Ada")
 
-    assert recompenses == []
+    assert len(recompenses) == 1
+    assert recompenses[0]["reparation"] is True
+    assert recompenses[0]["gagne"] == 0
+    assert recompenses[0]["eclats"] == 0
+    assert recompenses[0]["role_id"] is None
     assert niveaux.stats_membre("ep")["xp"] == 32
     assert niveaux.stats_membre("ep")["eclats"] == 9
     conn = db.get_connection()
@@ -278,6 +381,34 @@ def test_evenement_credite_sans_reclamation_est_repare_sans_recredit():
         conn.close()
     assert ligne is not None, "la réclamation manquante doit être réparée"
     assert int(ligne[0]) == 30 and int(ligne[1]) == 9
+
+
+def test_reparation_evenement_reessaye_le_role_sans_annonce(monkeypatch):
+    """Une réparation réattribue le rôle, sans faux message de récompense."""
+    marqueur = {
+        "evenement": {"id": 9, "role_id": "77", "role_nom": "Rôle"},
+        "gagne": 0, "eclats": 0, "role_id": "77", "role_nom": "Rôle",
+        "reparation": True,
+    }
+    monkeypatch.setattr(
+        evenements, "verifier_et_recompenser", lambda *a, **k: [marqueur]
+    )
+    role = AsyncMock(return_value=True)
+    monkeypatch.setattr(evenements, "attribuer_role", role)
+    envois = []
+    monkeypatch.setattr(
+        niveaux_public,
+        "annoncer_niveau_statut",
+        lambda *a, **k: envois.append(a)
+        or (niveaux_public.ENVOI_ENVOYEE, None),
+    )
+
+    asyncio.run(
+        activite._verifier_evenements(_membre(93), _guilde(), "prod")
+    )
+
+    role.assert_awaited_once()
+    assert envois == []
 
 
 def test_reprise_de_cloture_de_saison_ne_recompte_rien_et_ne_requipe_pas():

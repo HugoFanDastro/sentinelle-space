@@ -233,7 +233,7 @@ def balayage_courbe(fiche: dict, demi_fenetre_s: float | None = None,
         transits) — le pic est donc cohérent avec la fiche (tolérance
         <1 km), et le long de la trace la largeur suit l'altitude
         (le sat plus haut = bande plus large ; 700 km vs 1085 km →
-        x1,75, conforme à la fiche lunaire Site Beta du 13/10 : 16,83 km).
+        x1,75, conforme à une fiche lunaire du 13/10 : 16,83 km).
 
     Retourne {"axe": [(lat, lon)...], "gauche": [...], "droite": [...], "demis_km": [...]} ou None (échec : repli rectangle).
     """

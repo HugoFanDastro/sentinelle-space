@@ -1,8 +1,7 @@
-# Profil développement/test (P06) — inclut le runtime de production.
-# Installation : python -m pip install --only-binary=:all: -r requirements-dev.txt
-# Vérification : python scripts/verifier_environnement.py --requirements requirements-dev.txt
+# Development/test profile: includes the runtime lock.
+# Install with: python -m pip install --only-binary=:all: -r requirements-dev.txt
 #
-# Les 64 pins runtime restent la source unique dans requirements.txt.
+# The 64 runtime pins stay in requirements.txt as the single source.
 # Seuls les outils exclusivement utilisés hors runtime sont ajoutés ici.
 -r requirements.txt
 croniter==6.2.4

@@ -5,6 +5,7 @@ validation contre Horizons (Hartley 2, Δ = 6.728 UA au 29/09/2026).
 Cycle : fetch/mocké + BDD/mockée (déjà couverte ailleurs).
 """
 
+import json
 import math
 from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock, patch
@@ -267,6 +268,29 @@ def _fiche_fixe(oeil_nu: bool = False) -> dict:
     }
 
 
+def _fiche_avec_fenetre() -> dict:
+    """Fiche complète avec une fenêtre traversant minuit (cas BUG-006)."""
+    base = datetime(2026, 11, 29, 22, 50, tzinfo=timezone.utc)
+    echantillons = [
+        _ech(base + timedelta(minutes=10 * i), 30.0, -20.0)
+        for i in range(4)
+    ]
+    fenetres = cs._segmenter_fenetres(echantillons)
+    assert len(fenetres) == 1
+    fiche = _fiche_fixe()
+    fiche["visibilite"] = {
+        "statut": "favorable",
+        "lieux": {
+            "site_alpha": {
+                "nom": "Site Alpha",
+                "statut": "favorable",
+                "fenetres": fenetres,
+            },
+        },
+    }
+    return fiche
+
+
 def test_embed_comete_telescope():
     d = cs.construire_embed(_fiche_fixe())
     assert "C/2026 A1" in d["title"]
@@ -465,6 +489,95 @@ def test_fenetre_traversant_minuit_affiche_les_dates():
     assert "29 novembre à 23h50" in resume
     assert "30 novembre à 0h20" in resume
     assert "–" in resume
+
+
+def test_fenetres_visibilite_sont_serialisables_json():
+    """BUG-006 (02/12/2026) : `debut`/`fin` étaient des datetime bruts.
+
+    `run_cometes` passait la fiche à `db.creer_event`, qui faisait
+    `json.dumps` : le cycle plantait toutes les 3 h avant toute création
+    ou publication. La fenêtre doit être sérialisable dès sa construction,
+    sans encodeur global qui masquerait les types.
+    """
+    base = datetime(2026, 11, 29, 22, 50, tzinfo=timezone.utc)
+    echantillons = [
+        _ech(base + timedelta(minutes=10 * i), 30.0, -20.0)
+        for i in range(4)
+    ]
+    fenetres = cs._segmenter_fenetres(echantillons)
+    assert len(fenetres) == 1
+
+    payload = json.dumps({"fenetres": fenetres})
+    relue = json.loads(payload)["fenetres"][0]
+    assert relue["debut"] == "2026-11-29T22:50:00+00:00"
+    assert relue["fin"] == "2026-11-29T23:20:00+00:00"
+    assert cs._instant_depuis_iso(relue["debut"]) == base
+    assert "29 novembre à 23h50" in cs._resume_fenetre(relue)
+
+
+def test_fiche_reelle_visibilite_est_serialisable_json():
+    """Le calcul P09 réel (DE421 + deux lieux) doit produire une fiche
+    directement sérialisable : c'est ce que `creer_event` reçoit."""
+    from sentinelle.core.skyfield_engine import _get_ts
+
+    now = datetime(2026, 11, 29, 22, 50, tzinfo=timezone.utc)
+    now_tt = _get_ts().from_datetime(now).tt
+    fiche = cs.construire_fiche(_elem_proche(now_tt), now)
+    assert fiche is not None
+    fenetres = [
+        fenetre
+        for lieu in fiche["visibilite"]["lieux"].values()
+        for fenetre in lieu["fenetres"]
+    ]
+    assert fenetres
+    assert all(isinstance(f["debut"], str) for f in fenetres)
+    assert all(f["debut"].endswith("+00:00") for f in fenetres)
+    json.dumps(fiche, ensure_ascii=False)
+
+
+def test_fiche_comete_avec_fenetre_est_persistee_et_relue():
+    """BUG-006 : la fiche réelle doit traverser `creer_event` puis
+    `maj_event` et être relue avec ses instants ISO UTC."""
+    fiche = _fiche_avec_fenetre()
+    event_id = cs.db.creer_event(
+        categorie="cometes",
+        titre="Comète C/2026 A1",
+        donnees_brutes=fiche,
+        source="sbdb",
+        external_id="C-2026A1-TEST",
+    )
+    relu = cs.db.get_event(event_id)
+    fenetre = relu["donnees_brutes"]["visibilite"]["lieux"]["site_alpha"]["fenetres"][0]
+    assert fenetre["debut"] == "2026-11-29T22:50:00+00:00"
+    assert fenetre["fin"] == "2026-11-29T23:20:00+00:00"
+    assert "29 novembre à 23h50" in cs._resume_fenetre(fenetre)
+
+    cs.db.maj_event(event_id, donnees_brutes=fiche)
+    relu = cs.db.get_event(event_id)
+    fenetre = relu["donnees_brutes"]["visibilite"]["lieux"]["site_alpha"]["fenetres"][0]
+    assert fenetre["debut"] == "2026-11-29T22:50:00+00:00"
+
+
+def test_run_cometes_persiste_et_ne_duplique_pas():
+    """Cycle simulé : création réelle en BDD jetable, puis second passage
+    sans doublon. Le défaut BUG-006 se produisait avant `creer_event`."""
+    fiche = _fiche_avec_fenetre()
+    with (
+        patch.object(cs, "cometes_observables", return_value=[fiche]),
+        patch.object(cs, "_creer_palier_perihelie", return_value=False),
+        patch.object(cs.discord_sender, "send_embed", return_value="555"),
+        patch.object(cs.db, "enregistrer_message_discord"),
+        patch.object(cs.db, "get_paliers_a_envoyer", return_value=[]),
+        patch("sentinelle.core.scheduler.programmer_reveils_categorie"),
+        patch("sentinelle.core.journal_silencieux.flush"),
+    ):
+        assert cs.run_cometes(dry_run=False) == 1
+        assert cs.run_cometes(dry_run=False) == 0
+
+    events = cs.db.get_events_par_categorie("cometes")
+    assert len(events) == 1
+    fenetre = events[0]["donnees_brutes"]["visibilite"]["lieux"]["site_alpha"]["fenetres"][0]
+    assert fenetre["debut"] == "2026-11-29T22:50:00+00:00"
 
 
 def test_changement_heure_paris_est_respecte():

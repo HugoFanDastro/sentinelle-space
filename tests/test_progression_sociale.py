@@ -746,8 +746,9 @@ def test_daily_annonce_le_palier_franchi(monkeypatch):
     annonces = []
     monkeypatch.setattr(
         niveaux_public,
-        "annoncer_niveau",
-        lambda *args, **kwargs: annonces.append((args, kwargs)) or True,
+        "annoncer_niveau_statut",
+        lambda *args, **kwargs: annonces.append((args, kwargs))
+        or (niveaux_public.ENVOI_ENVOYEE, "m1"),
     )
     monkeypatch.setattr(
         niveaux_activite.roles_publics,

@@ -14,6 +14,7 @@ Défense en profondeur (alerte rouge 09/10, après la 2e perte de BDD prod) :
 """
 
 import logging
+import os
 import sqlite3
 import threading
 from pathlib import Path
@@ -111,7 +112,9 @@ def _verifier_chemin_autorise(chemin: Path) -> None:
         (règle établie des tests VM) ;
       - toute base hors prod (monkeypatch tests, tmp_path) passe ;
       - la base racine ABSENTE = incident grave : alarme + exception,
-        JAMAIS de recréation silencieuse."""
+        JAMAIS de recréation silencieuse ;
+      - une PREMIÈRE installation peut l'initialiser explicitement avec
+        SENTINELLE_INIT_DB=1 (opt-in unique, jamais posé en production)."""
     chemin = Path(chemin)
     chemin_prod = (BASE_DIR / "sentinelle.db").resolve()
     chemin_jetable = (BASE_DIR / "data" / "sentinelle.db").resolve()
@@ -119,6 +122,13 @@ def _verifier_chemin_autorise(chemin: Path) -> None:
     if resolu in (chemin_prod, chemin_jetable) or not resolu.is_relative_to(BASE_DIR):
         base_prod_absente = resolu == chemin_prod and not chemin_prod.exists()
         if base_prod_absente:
+            if os.getenv("SENTINELLE_INIT_DB") == "1":
+                logger.warning(
+                    "Initialisation explicite de la base absente %s "
+                    "(SENTINELLE_INIT_DB=1)",
+                    chemin_prod,
+                )
+                return
             raise RuntimeError(
                 "🚨 ALARME : la base de données PROD "
                 f"{chemin_prod} N'EXISTE PLUS. Refus de la recréer en silence "

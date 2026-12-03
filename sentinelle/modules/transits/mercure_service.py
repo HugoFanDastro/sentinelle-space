@@ -8,11 +8,11 @@ prêt quand même.
 
 Physique :
   - Scan grossier (pas 6 h) de la séparation apparente Soleil-Mercure
-    vue de Site Alpha sur 10 ans → contact si sep ≤ Soleil + Mercure
+    vue du site principal sur 10 ans → contact si sep ≤ Soleil + Mercure
   - Affinage du groupe à 30 s : contacts (début/fin), minimum (miroir),
     durée totale (le transit de Mercure dure plusieurs heures)
   - Visibilité locale : hauteur du Soleil à l'instant du max pour
-    Site Alpha ET Site Beta (specs : règle des 50 km → on alerte
+    les deux sites configurés (specs : règle des 50 km → on alerte
     seulement ce qui est calculé POUR nos deux points ; si le Soleil
     est sous l'horizon chez nous, pas de notification)
 
@@ -29,6 +29,7 @@ from sentinelle.core import database as db
 from sentinelle.core.discord_sender import discord_sender
 from sentinelle.core.embed_templates import mercure_embed
 from sentinelle.core.ref_generator import ref_evenement
+from sentinelle.core.sites import cle_principale, cle_secondaire, cles_lieux, nom_lieu
 from sentinelle.core.skyfield_engine import (
     _get_ephemerides,
     _get_ts,
@@ -38,9 +39,8 @@ from sentinelle.utils.time_utils import JOURS_FR, MOIS_FR, vers_paris
 
 logger = logging.getLogger(__name__)
 
-# Nos deux points de calcul (clés du config.yaml) — fiches héritées
-# portant la clé 'montpellier' : lecture tolérée via .get() ci-dessous.
-LIEUX_CALCUL = ("site_alpha", "site_beta")
+# Les deux premiers sites déclarés dans config.yaml servent au calcul ; les
+# fiches héritées portant la clé 'montpellier' restent lisibles ci-dessous.
 
 SCAN_ANNEES = 10          # Mercure 2032 doit être capté dès maintenant
 PAS_GROSSIER_H = 1        # grille de détection : 1 h — INDISPENSABLE car la
@@ -64,9 +64,9 @@ PALIERS_PLANETAIRE = [
 
 
 def _sep_soleil_mercure(ts, t) -> float:
-    """Séparation apparente (deg) Soleil-Mercure vue de Site Alpha."""
+    """Séparation apparente (deg) Soleil-Mercure vue du site principal."""
     eph = _get_ephemerides()
-    obs = eph["earth"] + get_lieu("site_alpha")
+    obs = eph["earth"] + get_lieu(cle_principale())
     p = obs.at(t)
     return float(p.observe(eph["sun"]).apparent().separation_from(
         p.observe(eph["mercury"]).apparent()
@@ -91,7 +91,7 @@ def detecter_transits_mercure(nb_annees: float = SCAN_ANNEES) -> list[dict]:
     nb_points = int((t1.tt - t0.tt) * 24 / PAS_GROSSIER_H) + 1
     grille = ts.tt_jd(np.linspace(t0.tt, t1.tt, nb_points))
 
-    obs = eph["earth"] + get_lieu("site_alpha")
+    obs = eph["earth"] + get_lieu(cle_principale())
     p = obs.at(grille)
     p_mer = p.observe(eph["mercury"]).apparent()
     p_sol = p.observe(eph["sun"]).apparent()
@@ -142,7 +142,7 @@ def construire_fiche(transit: dict) -> dict:
     pic = datetime.fromisoformat(transit["pic_utc"])
     t = ts.from_datetime(pic)
     hauteurs = {}
-    for lieu_key in LIEUX_CALCUL:
+    for lieu_key in cles_lieux()[:2]:
         obs = eph["earth"] + get_lieu(lieu_key)
         alt = obs.at(t).observe(eph["sun"]).apparent().altaz()[0].degrees
         hauteurs[lieu_key] = round(float(alt), 1)
@@ -282,11 +282,13 @@ def construire_embed(fiche: dict, palier: str | None = None) -> dict:
     _envoyer_avec_carte_mercure)."""
     pic = datetime.fromisoformat(fiche["pic_utc"])
 
-    h_m = fiche["hauteurs_soleil"].get("site_alpha", fiche["hauteurs_soleil"].get("montpellier"))
-    h_r = fiche["hauteurs_soleil"].get("site_beta")
+    principale = cle_principale()
+    secondaire = cle_secondaire()
+    h_m = fiche["hauteurs_soleil"].get(principale, fiche["hauteurs_soleil"].get("montpellier"))
+    h_r = fiche["hauteurs_soleil"].get(secondaire) if secondaire else None
     visibilite = (
-        f"Soleil à {h_m:.0f}° (Site Alpha) et "
-        f"{h_r:.0f}° (Site Beta) au maximum"
+        f"Soleil à {h_m:.0f}° ({nom_lieu(principale)}) et "
+        f"{h_r:.0f}° ({nom_lieu(secondaire)}) au maximum"
         if fiche["visible_ici"]
         else "Soleil sous l'horizon chez nous au maximum — non visible"
     )

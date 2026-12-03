@@ -1,5 +1,5 @@
 {
-  "exporter_sha256": "8148080244763b71f34174e66655ada3de832f6365f6c9dff570b7a0574b5bf4",
+  "exporter_sha256": "810d5c8d9a71fbf892f6472bbcbd36099fecbd41a783cab0b4e2903eaae7d4ef",
   "files": [
     {
       "bytes": 1670,
@@ -14,15 +14,21 @@
       "source": ".gitattributes"
     },
     {
+      "bytes": 4678,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "ecc7049c2a461c9ddcf9af8741190a13479a42b0d495905cb51467846b005351",
+      "source": "template:.github/workflows/ci.yml"
+    },
+    {
       "bytes": 651,
       "path": ".gitignore",
       "sha256": "f303d7610b9e0d50d766970d2b6e206fea1a1135686a81e39b1b0c6889b8bd29",
       "source": "template:.gitignore"
     },
     {
-      "bytes": 2807,
+      "bytes": 5423,
       "path": "DATA_LICENSES.md",
-      "sha256": "14bcb3e4fca143ad481c0575442bf25d1655b22df61eb2b7f20c94a20c4bb910",
+      "sha256": "30ac87b2ad7471fe92fbb58ee02c8b3dfedb309415b9d238b9e6fbaa77375c0a",
       "source": "template:DATA_LICENSES.md"
     },
     {
@@ -38,33 +44,93 @@
       "source": "template:NOTICE"
     },
     {
-      "bytes": 3170,
+      "bytes": 15593,
       "path": "README.md",
-      "sha256": "bb4b3ab243de38b1973b7d77c7194b9a678b11b26689d45d64352cb6dd191dab",
+      "sha256": "92fd5531125853d424bf168483f880d6b33af18a566bb153d63b8633079c5f8f",
       "source": "template:README.md"
     },
     {
-      "bytes": 18416,
+      "bytes": 4256,
       "path": "config.example.yaml",
-      "sha256": "c03d2aa8a8e2ecefcd20e090b6ea8854577ba474ec97bee85676d287f20bed6d",
-      "source": "derived:config.example.yaml"
+      "sha256": "36fece130dd426f03dcd1fc79a4c0592a62e984497a0c1945cc75643cd7421a3",
+      "source": "template:config.example.yaml"
     },
     {
-      "bytes": 151,
+      "bytes": 4062,
+      "path": "documentation/README.md",
+      "sha256": "55e1c7741f8dea493d7fd242f41dd5a33f21ff4c2328105a96b9c7c1bd4694f3",
+      "source": "documentation/README.md"
+    },
+    {
+      "bytes": 7404,
+      "path": "documentation/architecture.md",
+      "sha256": "36637de0554ec3b81715f07b9e9054fc54ce5534b36d2db55efc33aa4de5dda7",
+      "source": "documentation/architecture.md"
+    },
+    {
+      "bytes": 5474,
+      "path": "documentation/community.md",
+      "sha256": "5ea49bff6f2227e8e13662e9ae44512b47cd0dccb21f6dbf2b370e1d3574be0c",
+      "source": "documentation/community.md"
+    },
+    {
+      "bytes": 7047,
+      "path": "documentation/data-model.md",
+      "sha256": "6739ff986ea30f3b3c580ef1fa50f81b9b8d8f341132dceaa929cd23652bf226",
+      "source": "documentation/data-model.md"
+    },
+    {
+      "bytes": 6332,
+      "path": "documentation/dependencies.md",
+      "sha256": "4c5138861947aaa9cc7d5bb03cbbe64279f44b1bf2cd3f3c86e6109f615a306c",
+      "source": "documentation/dependencies.md"
+    },
+    {
+      "bytes": 5906,
+      "path": "documentation/installation.md",
+      "sha256": "8419b961a63aa9e643d78904e45a31d520e8542704332338fc55245cf395b078",
+      "source": "documentation/installation.md"
+    },
+    {
+      "bytes": 6431,
+      "path": "documentation/limitations.md",
+      "sha256": "bd5ba48de45970d939817664163a72d8574694ca7b9229a61948d2cab3308e86",
+      "source": "documentation/limitations.md"
+    },
+    {
+      "bytes": 7609,
+      "path": "documentation/operations.md",
+      "sha256": "aebbded439bce028c3d77acd5f6f90fc264c1fea47776425348e07318b083d71",
+      "source": "documentation/operations.md"
+    },
+    {
+      "bytes": 11791,
+      "path": "documentation/scientific-methods.md",
+      "sha256": "8e4083cdece40df934cb8df2678ce19ca7cb491bea574abe0f6e4f1a2ae7eb1f",
+      "source": "documentation/scientific-methods.md"
+    },
+    {
+      "bytes": 4873,
+      "path": "documentation/security.md",
+      "sha256": "623cb30a3cda7e126af58f767b8546c1912a9c70004cb1fbfe09d1917736ee94",
+      "source": "documentation/security.md"
+    },
+    {
+      "bytes": 139,
       "path": "pytest.ini",
-      "sha256": "b9f46784b6f4eb64f966ff1584ce2363472472653df4073c4fefac0717b94f3e",
+      "sha256": "213ba08021f9470880a3943944744ea409d3e4db99441e4ff9d703fbaa702285",
       "source": "pytest.ini"
     },
     {
-      "bytes": 508,
+      "bytes": 394,
       "path": "requirements-dev.txt",
-      "sha256": "3b7e049aafa0b0461e048614048796e6c4d55baa7dca3e987f90f5bf6b2114bf",
+      "sha256": "b5edf7437d48267c63d60816fc31c48685f4d835db56424d64d19fb70fcb2e26",
       "source": "requirements-dev.txt"
     },
     {
-      "bytes": 1635,
+      "bytes": 1435,
       "path": "requirements.txt",
-      "sha256": "8af740c45643ff260d91f5e9db575c36558ab11c453c8bd00431529fafdf4df9",
+      "sha256": "eaa5c35b0beaa76304caa500f779578cc372d9b59220992bb1fe808b516d0cda",
       "source": "requirements.txt"
     },
     {
@@ -104,9 +170,9 @@
       "source": "sentinelle/core/amorcage.py"
     },
     {
-      "bytes": 8788,
+      "bytes": 11558,
       "path": "sentinelle/core/annonces_niveaux.py",
-      "sha256": "681b2c1af42ac80ee9a87fde099f2864e827223ccd2817606197338a28c8679b",
+      "sha256": "b4b60e435b9efc0031ad6f3efc3ced7450907c7aa92e1631099e93939df0565e",
       "source": "sentinelle/core/annonces_niveaux.py"
     },
     {
@@ -134,9 +200,9 @@
       "source": "sentinelle/core/bienvenue.py"
     },
     {
-      "bytes": 8424,
+      "bytes": 8498,
       "path": "sentinelle/core/boutique.py",
-      "sha256": "a155fce5fa22b577d9cf372a9a58b5e41e59be225e17be9f4a2111adc78fa931",
+      "sha256": "be942013570de5ae85e8dddb29fbcf88595b601faeda5cf74a26cbcc1ceeb970",
       "source": "sentinelle/core/boutique.py"
     },
     {
@@ -152,21 +218,21 @@
       "source": "sentinelle/core/budget_api.py"
     },
     {
-      "bytes": 11375,
+      "bytes": 11432,
       "path": "sentinelle/core/carte_mercure.py",
-      "sha256": "2932275ee5928e5b861ffbcaee80ad90d90e324edda564c037c53ddc9bce49d2",
+      "sha256": "2693b9abb6fe6e295880cf8bc9f1e674dffa4b25470a9fda2a59c2fce27de430",
       "source": "sentinelle/core/carte_mercure.py"
     },
     {
-      "bytes": 37872,
+      "bytes": 37863,
       "path": "sentinelle/core/carte_transit.py",
-      "sha256": "9d5b217a19b6ef49ff0e5b8db09a241a092f7cb3b83d98621aacb32bd58578d0",
+      "sha256": "d122ae1901439d8f13d0f0511619df63b9a2bb3c34528cbae2615772bdfefe86",
       "source": "sentinelle/core/carte_transit.py"
     },
     {
-      "bytes": 110339,
+      "bytes": 110418,
       "path": "sentinelle/core/commandes.py",
-      "sha256": "61043e433cc6b943832d5fdad1eb42278c0fe16391ffc2e04aa19e21e77bd281",
+      "sha256": "bc1b0c31aeb5684a63f56850b3a52a7b7c91c398f1485113bc7b57dd50ef1942",
       "source": "sentinelle/core/commandes.py"
     },
     {
@@ -188,9 +254,9 @@
       "source": "sentinelle/core/daily.py"
     },
     {
-      "bytes": 30177,
+      "bytes": 30612,
       "path": "sentinelle/core/database.py",
-      "sha256": "9bf319ecee9a2ea4d7c0dce9eb6b2ed53c5a67dc76ffe2cabcc81c54c124576a",
+      "sha256": "563f9b731321bd75391345d514ea852fdf4c935ec6f9b439db34ae9b0d58facb",
       "source": "sentinelle/core/database.py"
     },
     {
@@ -230,9 +296,9 @@
       "source": "sentinelle/core/etat_gateway.py"
     },
     {
-      "bytes": 26621,
+      "bytes": 26868,
       "path": "sentinelle/core/evenements.py",
-      "sha256": "7c0a21cc0eab274c4a01f620daec29ff849d6ccbadb99f245a16ae9819fb9cec",
+      "sha256": "5f018a25267a455cce5200280b0931fe4b859e414354bb528d439c9701525a6d",
       "source": "sentinelle/core/evenements.py"
     },
     {
@@ -410,9 +476,9 @@
       "source": "sentinelle/core/migrations/017_saisons_selection.sql"
     },
     {
-      "bytes": 2096,
+      "bytes": 2195,
       "path": "sentinelle/core/migrations/018_fiabilite_communautaire.sql",
-      "sha256": "d0d8c0ad8198cf4318d86900e5cfb2f399eb3c3ab2f6b0d454a2c9b18dbd1d00",
+      "sha256": "f2969fd8a2247f667f1b01d52dfd17b9d7cf405cc6d71b4839bc4c4132f28517",
       "source": "sentinelle/core/migrations/018_fiabilite_communautaire.sql"
     },
     {
@@ -428,15 +494,15 @@
       "source": "sentinelle/core/niveaux.py"
     },
     {
-      "bytes": 18923,
+      "bytes": 19453,
       "path": "sentinelle/core/niveaux_activite.py",
-      "sha256": "fa22fa92066a0dbc62337cf1d658f2009039776ded511cefee5aaa6dd57345c4",
+      "sha256": "0a5f030f3067277e329e38072ea32ebf2db5a46822ce490fd499ad880e9dbe63",
       "source": "sentinelle/core/niveaux_activite.py"
     },
     {
-      "bytes": 12486,
+      "bytes": 13466,
       "path": "sentinelle/core/niveaux_public.py",
-      "sha256": "9f3d4218fb10ced8490b528e8cade99cd6619476994f1e230aa12ff9edf9aeaf",
+      "sha256": "fdb20e9b11eefe66cf32b85f4477adfa3cc7d54af372224cbf767aee03634ee9",
       "source": "sentinelle/core/niveaux_public.py"
     },
     {
@@ -464,9 +530,9 @@
       "source": "sentinelle/core/quetes_public.py"
     },
     {
-      "bytes": 49302,
+      "bytes": 49410,
       "path": "sentinelle/core/quiz.py",
-      "sha256": "32f46ec62e53ed8dac4712ff2c4fb932756d1747f5a46e883455519a085a9916",
+      "sha256": "7ec0c3bfa0487b46cf8e5930dcaea4cdcd3d4b11e200d2d7d76992e48e6b46d3",
       "source": "sentinelle/core/quiz.py"
     },
     {
@@ -578,9 +644,15 @@
       "source": "sentinelle/core/scientific_sources.py"
     },
     {
-      "bytes": 10553,
+      "bytes": 2730,
+      "path": "sentinelle/core/sites.py",
+      "sha256": "bcf2f5c5627a39e5cfcd8e6875d02be8db2619b5d29af5bad5f1a08d6e957b1b",
+      "source": "sentinelle/core/sites.py"
+    },
+    {
+      "bytes": 10661,
       "path": "sentinelle/core/skyfield_engine.py",
-      "sha256": "1ae7694569fe498b44f1785f978140c3bd2882ff8467fa9fa837de4d5e0f20c5",
+      "sha256": "36e3618ac22c4bf9fa0434a563ad5f14c48b6fe2222d5de6bb5fdf1dafbff4db",
       "source": "sentinelle/core/skyfield_engine.py"
     },
     {
@@ -734,9 +806,9 @@
       "source": "sentinelle/modules/atmosphere/main.py"
     },
     {
-      "bytes": 123119,
+      "bytes": 123054,
       "path": "sentinelle/modules/aurores/aurores_service.py",
-      "sha256": "449b6784de2226321ac3a72fa8b3ca167f3a79c916bd83a2165631759513bd50",
+      "sha256": "124cb3a949dac60f8da7f862a9805aba5a9cbd23f7b946d7caa817026be486dd",
       "source": "sentinelle/modules/aurores/aurores_service.py"
     },
     {
@@ -746,9 +818,9 @@
       "source": "sentinelle/modules/ciel_du_jour/recap_service.py"
     },
     {
-      "bytes": 51354,
+      "bytes": 53193,
       "path": "sentinelle/modules/cometes/cometes_service.py",
-      "sha256": "18576e9c3eabfa8f1436147caf94b065b87aad238611817ca1c8488077ea325d",
+      "sha256": "2aadca035e2702becbfed6987ec46f79b00cc7b1d655814a3bfc3254fddff43b",
       "source": "sentinelle/modules/cometes/cometes_service.py"
     },
     {
@@ -770,9 +842,9 @@
       "source": "sentinelle/modules/diffusion_temps_reel.py"
     },
     {
-      "bytes": 38967,
+      "bytes": 38977,
       "path": "sentinelle/modules/eclipses/eclipse_service.py",
-      "sha256": "287fee3e84558004cabbc631cc102e17d9ae7c4e19d02a6d4385563c01c64f4f",
+      "sha256": "b565fd6533e91b81900f88fe862fe37ad74a3b4a3ac9ebaf53147aa4f48b652b",
       "source": "sentinelle/modules/eclipses/eclipse_service.py"
     },
     {
@@ -830,9 +902,9 @@
       "source": "sentinelle/modules/lancements/x_source.py"
     },
     {
-      "bytes": 21309,
+      "bytes": 21367,
       "path": "sentinelle/modules/meteores/meteores_service.py",
-      "sha256": "05b217022e53583e59c86ac58789dc0a0243335d22913984d1a87818f9416b6f",
+      "sha256": "52ea066066f402de309c503140a18b4ee0cf09f06114334db70618436e6970fa",
       "source": "sentinelle/modules/meteores/meteores_service.py"
     },
     {
@@ -890,15 +962,15 @@
       "source": "sentinelle/modules/rentrees/visibilite.py"
     },
     {
-      "bytes": 16816,
+      "bytes": 17006,
       "path": "sentinelle/modules/transits/mercure_service.py",
-      "sha256": "85a4d74e33c66c5d2f36c55862224950a9c411938bbdbf1214972bd991bf1e96",
+      "sha256": "8aa59563cb0871c0e0009dcf74f9b000e7a63623639e677448abe6864ba38fc3",
       "source": "sentinelle/modules/transits/mercure_service.py"
     },
     {
-      "bytes": 63762,
+      "bytes": 63785,
       "path": "sentinelle/modules/transits/transits_service.py",
-      "sha256": "abb8f99d31e3ae2bef5a46f1eb535513fd83d7975ef409529039adb7447de3eb",
+      "sha256": "ff2d256a2b5534e4cbf9538ef41d403ed806f4c5802a2b54ef9b82a52ad36c29",
       "source": "sentinelle/modules/transits/transits_service.py"
     },
     {
@@ -954,6 +1026,12 @@
       "path": "tests/test_alert_engine.py",
       "sha256": "4a8b82af41ee82d458d282fd5a4563372daf62f21fe1f332986b2dff136c0aa1",
       "source": "tests/test_alert_engine.py"
+    },
+    {
+      "bytes": 1849,
+      "path": "tests/test_alert_schedule.py",
+      "sha256": "734d0e897e9834dfc51ede2d420366008d0f426a2db5ad76c8ae81f84f35775b",
+      "source": "tests/test_alert_schedule.py"
     },
     {
       "bytes": 5639,
@@ -1094,6 +1172,18 @@
       "source": "tests/test_budget_api.py"
     },
     {
+      "bytes": 26475,
+      "path": "tests/test_carte_transit.py",
+      "sha256": "88a5ba8b6ebf1fab7f3cce5fca7025d5598a8a4d5de715dd3d38ca89888d36f4",
+      "source": "tests/test_carte_transit.py"
+    },
+    {
+      "bytes": 4185,
+      "path": "tests/test_ci_validation.py",
+      "sha256": "2bb653cc55378dc2626fe6d9c9d1165c46b3527a384fc40e2ec01a25741316f3",
+      "source": "tests/test_ci_validation.py"
+    },
+    {
       "bytes": 10065,
       "path": "tests/test_ciel_du_jour.py",
       "sha256": "03e6f1239ed39d43f3f063101745d394e1c1c674ae2011f2d72b645dad654bb1",
@@ -1106,9 +1196,9 @@
       "source": "tests/test_color_manager.py"
     },
     {
-      "bytes": 32258,
+      "bytes": 36759,
       "path": "tests/test_cometes.py",
-      "sha256": "bd65be53abd0774601e3fcbbf8af0b6c75fec720d069d4a3a5ee0dc381dab736",
+      "sha256": "cbd06ffc80a2b9310e21d144bcc93d3637fb52592f48dad6c766063960327620",
       "source": "tests/test_cometes.py"
     },
     {
@@ -1140,6 +1230,12 @@
       "path": "tests/test_couleur_noire_1310.py",
       "sha256": "1eff398857640c6adfcf6029278977beef553ab54640c3bb89bc205ec04b1f5c",
       "source": "tests/test_couleur_noire_1310.py"
+    },
+    {
+      "bytes": 1208,
+      "path": "tests/test_database_init.py",
+      "sha256": "f3dae46b5f387cc92b448cc7c03f371fb14da1d87dea5e6437f9ab4220a737c7",
+      "source": "tests/test_database_init.py"
     },
     {
       "bytes": 25552,
@@ -1188,6 +1284,12 @@
       "path": "tests/test_emojis_radar.py",
       "sha256": "95334a570ac9d98255e3f53f5cfdc8e993f4927e77825beef6e71e624ba0d011",
       "source": "tests/test_emojis_radar.py"
+    },
+    {
+      "bytes": 2533,
+      "path": "tests/test_events.py",
+      "sha256": "325a2363fcf4324b0b9f19d5a05254227fef9dfc8ddeb213daedc52aaa486fda",
+      "source": "tests/test_events.py"
     },
     {
       "bytes": 15358,
@@ -1352,6 +1454,12 @@
       "source": "tests/test_note_echec_tous_modules.py"
     },
     {
+      "bytes": 44380,
+      "path": "tests/test_p09c2_rentrees.py",
+      "sha256": "05cbf5b6063823f65dfc2d32ca97e7f101d31bb3e348f28fef45b4904b8af35f",
+      "source": "tests/test_p09c2_rentrees.py"
+    },
+    {
       "bytes": 4147,
       "path": "tests/test_p09d_generation.py",
       "sha256": "d80973890834b7b7c223be16ce44327a38dc4a1149ee2a86f06e5ab76cac981b",
@@ -1370,9 +1478,9 @@
       "source": "tests/test_p10a_communautaire.py"
     },
     {
-      "bytes": 18955,
+      "bytes": 23290,
       "path": "tests/test_p10b_fiabilite.py",
-      "sha256": "78de29ce06e40335cdd61ba9ce0473c05ffe9712eb5adc7e9579e9554202e456",
+      "sha256": "f7ecef5c5316f652e13c7399d86428552320b9ef374e6161bc4a795392b7f127",
       "source": "tests/test_p10b_fiabilite.py"
     },
     {
@@ -1388,6 +1496,12 @@
       "source": "tests/test_phase7_visuels_0110.py"
     },
     {
+      "bytes": 2615,
+      "path": "tests/test_posted_messages.py",
+      "sha256": "1061e22bf421901d430fd38d2a421d1559e452a2526e4166e7368d562da5c52f",
+      "source": "tests/test_posted_messages.py"
+    },
+    {
       "bytes": 3116,
       "path": "tests/test_proba_resultat_1610.py",
       "sha256": "2a99ff64a8d051d1455a153b02f63985f92f703099e8345a459a8b5cb9b83bf9",
@@ -1400,9 +1514,9 @@
       "source": "tests/test_proba_tir_1310.py"
     },
     {
-      "bytes": 28266,
+      "bytes": 28313,
       "path": "tests/test_progression_sociale.py",
-      "sha256": "1ea7d2dd2870660245702eff2d9bf1215af9e5b68666988c3fd440579ba63c76",
+      "sha256": "992b666de30a9af24be3b4c3ebacae28812df1290f54c89197dba02b7323051d",
       "source": "tests/test_progression_sociale.py"
     },
     {
@@ -1544,6 +1658,12 @@
       "source": "tests/test_secrets_repo.py"
     },
     {
+      "bytes": 2287,
+      "path": "tests/test_sites.py",
+      "sha256": "080d316f496e402eb86edd2c5e617cd788be0da0186a22b782a2386a21fa8f0e",
+      "source": "tests/test_sites.py"
+    },
+    {
       "bytes": 6978,
       "path": "tests/test_skyfield_engine.py",
       "sha256": "9163dfdab38bd8d4fce91a5cd9b095b53b87925d8622119848a73bcd50e8f728",
@@ -1622,7 +1742,7 @@
       "source": "tests/test_xrays_regression_1310.py"
     }
   ],
-  "policy_sha256": "fcb4e6b98cbaad0c91ccbee1d838690a21297fad4752294543766dd8bdff4113",
+  "policy_sha256": "871b490c7cce9200566690023f0678386807c5d609ba2cf153cb5524699f5d30",
   "schema": 1,
-  "source_commit": "69379150f85c2eb871cef4a33585fa98e0c0d24e"
+  "source_commit": "fe37a863fe49d953bf1a7ecf8d2a4c332006af70"
 }

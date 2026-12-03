@@ -38,6 +38,7 @@ from sentinelle.core.config import config
 from sentinelle.core.discord_sender import discord_sender
 from sentinelle.core.embed_templates import aurora_embed
 from sentinelle.core.ref_generator import ref_evenement
+from sentinelle.core.sites import nom_lieu
 from sentinelle.core.skyfield_engine import get_lieu
 from sentinelle.utils.time_utils import formater_date_fr_long, vers_paris
 
@@ -506,7 +507,7 @@ def fetch_ovation(timeout: int = 30) -> dict | None:
             lon = lat = None
         if probabilite is not None:
             lieux[cle] = {
-                "nom": NOMS_LIEUX_OVATION.get(cle, cle),
+                "nom": nom_lieu(cle),
                 "probabilite_pct": round(probabilite, 1),
                 "lat": lat,
                 "lon": lon,
@@ -520,12 +521,6 @@ def fetch_ovation(timeout: int = 30) -> dict | None:
         "motif": motif,
         "lieux": lieux,
     }
-
-
-NOMS_LIEUX_OVATION = {
-    "site_alpha": "Site Alpha",
-    "site_beta": "Site Beta",
-}
 
 
 def _parse_ace(texte: str, valeurs: dict[str, int]) -> list[dict]:

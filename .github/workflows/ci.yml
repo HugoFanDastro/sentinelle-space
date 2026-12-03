@@ -1,0 +1,140 @@
+name: CI
+
+# Continuous integration for the public repository.
+# Runs on pull requests and on the main branch; no deployment, no credentials.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONIOENCODING: utf-8
+  SENTINELLE_TEST_MODE: "1"
+
+concurrency:
+  group: "ci-${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python 3.10 (Linux x64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-dev.txt
+
+      - name: Verify dependency consistency
+        run: |
+          python -m pip check
+
+      - name: Compile the package
+        run: python -m compileall -q sentinelle
+
+      - name: Fetch the JPL DE421 ephemeris
+        run: |
+          mkdir -p data/ephemerides
+          curl -fL --retry 3 --retry-delay 2 \
+            -o data/ephemerides/de421.bsp \
+            https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de421.bsp
+          echo "a20a7139da04cbc462454634918e9a9ca69127044e2cc9d4f9c16e238d2deedc  data/ephemerides/de421.bsp" \
+            | sha256sum -c -
+
+      - name: Prepare a secret-free configuration
+        run: |
+          cp config.example.yaml config.yaml
+          cp .env.example .env
+          : > "$RUNNER_TEMP/empty.env"
+          echo "SENTINELLE_ENV_FILE=$RUNNER_TEMP/empty.env" >> "$GITHUB_ENV"
+
+      - name: Scan for committed secrets
+        run: |
+          python -m pip install --only-binary=:all: "detect-secrets==1.5.0"
+          # The workflow and the test fixtures intentionally contain synthetic
+          # tokens; every other path is scanned.
+          detect-secrets scan --all-files \
+            --exclude-files '^(\.github|tests)/' \
+            > "$RUNNER_TEMP/detect-secrets.json"
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          report = Path(os.environ["RUNNER_TEMP"]) / "detect-secrets.json"
+          data = json.loads(report.read_text(encoding="utf-8"))
+          findings = data.get("results") or {}
+          if findings:
+              for path in sorted(findings):
+                  print(f"potential secret: {path}")
+              sys.exit(1)
+          print("secret scan: no finding")
+          PY
+
+      - name: Check the publishable perimeter
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+
+          root = Path(".")
+          forbidden_dirs = {
+              "docs", "scripts", "deploy", "config", "assets",
+              "publication", "tools", ".cache",
+          }
+          forbidden_names = {
+              ".env", "config.yaml", "sentinelle.db",
+              "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa",
+          }
+          forbidden_suffixes = {
+              ".zip", ".bundle", ".diff", ".db", ".sqlite", ".sqlite3",
+              ".key", ".pem", ".p12", ".log",
+          }
+          problems = []
+          for path in sorted(root.rglob("*")):
+              if not path.is_file() or path.parts[0] == ".git":
+                  continue
+              if path.parts[0] in forbidden_dirs:
+                  problems.append(f"forbidden directory: {path}")
+              if path.name in forbidden_names:
+                  problems.append(f"forbidden file name: {path}")
+              if path.suffix.lower() in forbidden_suffixes:
+                  problems.append(f"forbidden extension: {path}")
+              if path.stat().st_size > 2_097_152:
+                  problems.append(f"file too large: {path}")
+          if problems:
+              print("\n".join(problems))
+              sys.exit(1)
+          print("publishable perimeter: ok")
+          PY
+
+      - name: Targeted regression tests
+        run: |
+          python -m pytest \
+            tests/test_events.py \
+            tests/test_alert_schedule.py \
+            tests/test_posted_messages.py \
+            tests/test_ci_validation.py \
+            tests/test_cometes.py \
+            tests/test_sites.py \
+            tests/test_secrets_repo.py \
+            tests/test_p10a_communautaire.py \
+            tests/test_p10b_fiabilite.py \
+            -q --tb=short

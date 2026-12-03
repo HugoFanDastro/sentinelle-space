@@ -11,7 +11,7 @@ Le reste est CALCULÉ (specs : modules de calcul) :
     3I/ATLAS, e ≈ 6)
   - Magnitude prédite : m = M1 + 5·log10(Δ) + K1·log10(r)
     (Δ = distance géocentrique, r = héliocentrique ; Terre via DE421)
-  - Hauteur dans le ciel depuis Site Alpha ET Site Beta ce soir
+  - Hauteur dans le ciel depuis les deux sites configurés, ce soir
 
 Filtres specs 4.7 : alerte si m < 15, mise en avant ŒIL NU si m < 6.
 Priorité publique (20/11) : les comètes ≤ 9,0 (belles aux jumelles) et les
@@ -33,6 +33,7 @@ from sentinelle.core.discord_sender import discord_sender
 from sentinelle.core.embed_templates import comet_embed
 from sentinelle.core.mise_a_jour import notifier_mise_a_jour
 from sentinelle.core.config import config
+from sentinelle.core.sites import cle_principale, cle_secondaire, nom_lieu
 from sentinelle.core.skyfield_engine import (
     _get_ephemerides,
     _get_ts,
@@ -246,12 +247,6 @@ def _terre_ecliptique(t) -> tuple[float, float, float]:
     return (float(x), float(y), float(z))
 
 
-NOMS_LIEUX = {
-    "site_alpha": "Site Alpha",
-    "site_beta": "Site Beta",
-}
-
-
 def _equatorial_geocentrique(
     geo_ecl: tuple[float, float, float],
 ) -> tuple[float, float]:
@@ -340,6 +335,40 @@ def _classer_condition(
     return "aucune"
 
 
+def _instant_iso(dt: datetime) -> str:
+    """Instant ISO 8601 UTC, contrat de sérialisation des fenêtres.
+
+    BUG-006 (02/12/2026) : `debut`/`fin` étaient des datetime bruts, donc
+    `json.dumps` de la fiche levait `TypeError` dans `db.creer_event`.
+    On ne masque jamais le type avec un `default=str` global : l'instant
+    est converti explicitement en UTC, le seul format durable en BDD.
+    """
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat()
+
+
+def _instant_depuis_iso(valeur) -> datetime | None:
+    """Relit un instant ISO UTC (ou un datetime hérité) en datetime aware.
+
+    Les fiches déjà en BDD peuvent contenir l'ancien type datetime ; la
+    relecture reste donc tolérante, mais ne devine jamais un fuseau : une
+    valeur naïve est traitée comme UTC, convention de la base.
+    """
+    if isinstance(valeur, datetime):
+        dt = valeur
+    elif isinstance(valeur, str) and valeur:
+        try:
+            dt = datetime.fromisoformat(valeur)
+        except ValueError:
+            return None
+    else:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
 def _marquer_limites_horizon(
     fenetres: list[dict], echantillons: list[dict],
 ) -> None:
@@ -355,10 +384,12 @@ def _marquer_limites_horizon(
     horizon_fin = echantillons[-1]["dt"]
     marge = timedelta(minutes=VISIBILITE_PAS_MIN) * 1.5
     for fenetre in fenetres:
-        fenetre["limite_fin_horizon"] = fenetre["fin"] >= horizon_fin - marge
-        fenetre["limite_debut_horizon"] = (
-            fenetre["debut"] <= horizon_debut + marge
-        )
+        debut = _instant_depuis_iso(fenetre.get("debut"))
+        fin = _instant_depuis_iso(fenetre.get("fin"))
+        if debut is None or fin is None:
+            continue
+        fenetre["limite_fin_horizon"] = fin >= horizon_fin - marge
+        fenetre["limite_debut_horizon"] = debut <= horizon_debut + marge
 
 
 def _segmenter_fenetres(
@@ -391,8 +422,11 @@ def _segmenter_fenetres(
         else:
             niveau = "marginale"
         fenetres.append({
-            "debut": courant[0]["dt"],
-            "fin": courant[-1]["dt"],
+            # Contrat JSON : instants ISO 8601 UTC, jamais des datetime
+            # bruts (BUG-006). Les heures/dates Paris restent des champs
+            # d'affichage distincts, calculés depuis ces mêmes instants.
+            "debut": _instant_iso(courant[0]["dt"]),
+            "fin": _instant_iso(courant[-1]["dt"]),
             "debut_heure": formater_heure_paris(courant[0]["dt"]),
             "fin_heure": formater_heure_paris(courant[-1]["dt"]),
             # Les heures seules ne suffisent pas quand la fenêtre traverse
@@ -581,7 +615,7 @@ def fenetres_visibilite(
         )
         meilleur = {
             **valeur,
-            "lieu": NOMS_LIEUX.get(lieu_key, lieu_key),
+            "lieu": nom_lieu(lieu_key),
         }
 
     hauteurs = {
@@ -596,14 +630,14 @@ def fenetres_visibilite(
         key, valeur = max(maxima, key=lambda item: item[1]["alt"])
         maximum_global = {
             **valeur,
-            "lieu": NOMS_LIEUX.get(key, key),
+            "lieu": nom_lieu(key),
         }
     return {
         "statut": statut,
         "maximum_geometrique": maximum_global,
         "lieux": {
             key: {
-                "nom": NOMS_LIEUX.get(key, key),
+                "nom": nom_lieu(key),
                 **valeur,
             }
             for key, valeur in par_lieu.items()
@@ -788,7 +822,8 @@ def cometes_observables(now_utc: datetime | None = None) -> list[dict]:
 # ══════════════════════════════════════════════════════════════════
 
 def _resume_fenetre(fenetre: dict) -> str:
-    debut_dt, fin_dt = fenetre.get("debut"), fenetre.get("fin")
+    debut_dt = _instant_depuis_iso(fenetre.get("debut"))
+    fin_dt = _instant_depuis_iso(fenetre.get("fin"))
     traversee = (
         debut_dt is not None and fin_dt is not None
         and debut_dt.astimezone(PARIS_TZ).date()
@@ -922,14 +957,22 @@ def _alt_france_txt(fiche: dict) -> str:
         return f"{ville} {v:.0f}°"  # hérité : mesure à 22h
 
     h = fiche.get("hauteurs") or {}
-    h_m = h.get("site_alpha", h.get("montpellier"))  # montpellier = fiches héritées
-    h_r = h.get("site_beta")
+    principale = cle_principale()
+    secondaire = cle_secondaire()
+    # « montpellier » = fiches héritées du site principal historique.
+    h_m = h.get(principale, h.get("montpellier"))
+    h_r = h.get(secondaire) if secondaire else None
     if h_m is None and h_r is None:
         return (
             "Maximum géométrique non calculé (données insuffisantes ou "
             "fiche antérieure) ; aucune conclusion de visibilité."
         )
-    morceaux = [p for p in (_partie("Site Alpha", h_m), _partie("Site Beta", h_r)) if p]
+    morceaux = [
+        p for p in (
+            _partie(nom_lieu(principale), h_m),
+            _partie(nom_lieu(secondaire), h_r) if secondaire else None,
+        ) if p
+    ]
     return " · ".join(morceaux)
 
 

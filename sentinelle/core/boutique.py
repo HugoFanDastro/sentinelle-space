@@ -226,6 +226,7 @@ class BoutonAchat(BoutonPersistant):
                 )
         except Exception:
             recompenses = []
+        recompenses = [r for r in recompenses if not r.get("reparation")]
         if recompenses:
             texte += "\n🎪 " + " · ".join(
                 f"**{r['evenement']['nom']}** (+{r['gagne']} XP, +{r['eclats']} ✨)"

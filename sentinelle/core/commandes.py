@@ -302,13 +302,11 @@ def _sous_categorie(ev: dict) -> str:
 
 def _nom_lieu(cle) -> str:
     """Nom humain d'un lieu du config (les fiches héritées 'montpellier'
-    désignent Site Alpha). Les clés internes restent inchangées
-    en BDD ; seul l'affichage privé est traduit."""
-    texte = str(cle or "")
-    if texte == "montpellier":  # fiches de transit héritées
-        texte = "site_alpha"
-    infos = config.LIEUX.get(texte) or {}
-    return infos.get("nom") or texte.replace("_", " ")
+    désignent le site principal historique). Les clés internes restent
+    inchangées en BDD ; seul l'affichage privé est traduit."""
+    from sentinelle.core.sites import nom_lieu
+
+    return nom_lieu(cle)
 
 
 def _description_lisible(ev: dict) -> str:
@@ -1268,12 +1266,15 @@ async def cmd_daily(interaction):
             ),
             inline=False,
         )
-    if recompenses_event:
+    evenements_affiches = [
+        r for r in recompenses_event if not r.get("reparation")
+    ]
+    if evenements_affiches:
         embed.add_field(
             name="🎪 Événement terminé",
             value="\n".join(
                 f"**{r['evenement']['nom']}** — +{r['gagne']} XP, +{r['eclats']} ✨"
-                for r in recompenses_event
+                for r in evenements_affiches
             ),
             inline=False,
         )
@@ -1425,12 +1426,15 @@ async def cmd_quetes(interaction):
             ),
             inline=False,
         )
-    if recompenses_event:
+    evenements_affiches = [
+        r for r in recompenses_event if not r.get("reparation")
+    ]
+    if evenements_affiches:
         embed.add_field(
             name="🎪 Événement terminé",
             value="\n".join(
                 f"**{r['evenement']['nom']}** — +{r['gagne']} XP, +{r['eclats']} ✨"
-                for r in recompenses_event
+                for r in evenements_affiches
             ),
             inline=False,
         )

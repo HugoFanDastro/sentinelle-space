@@ -8,8 +8,8 @@ signal 📶📶📶 garanti, specs 4.6) :
     (alignement Soleil-Lune vu de la Terre + demi-angles du cône)
 
 Portée MONDIALE obligatoire (specs 3) : liste de zones testées au moment
-du maximum + calcul local début/max/fin/obscuration % à Site Alpha et
-Site Beta. Paliers specs 4.6 : J-365 → J-30 → J-10 → J-7 → J-1 → T-15min.
+du maximum + calcul local début/max/fin/obscuration % pour les deux sites
+configurés. Paliers specs 4.6 : J-365 → J-30 → J-10 → J-7 → J-1 → T-15min.
 """
 
 import json
@@ -21,6 +21,7 @@ from numpy import cos, degrees, arcsin, sqrt
 
 from sentinelle.core import database as db
 from sentinelle.core.config import config
+from sentinelle.core.sites import cles_lieux, nom_lieu
 from sentinelle.core.discord_sender import discord_sender
 from sentinelle.core.embed_templates import eclipse_embed
 from sentinelle.core.skyfield_engine import (
@@ -620,8 +621,8 @@ def construire_fiche(eclipse: dict) -> dict:
     statuts_locaux = {}
     obscurations = []
 
-    for lieu_key in ("site_alpha", "site_beta"):
-        nom = "Site Alpha" if lieu_key == "site_alpha" else "Site Beta"
+    for lieu_key in cles_lieux()[:2]:
+        nom = nom_lieu(lieu_key)
         if eclipse["nature"] == "solaire":
             cov = couverture_solaire_locale(eclipse, lieu_key)
             statuts_locaux[nom] = cov["statut"]

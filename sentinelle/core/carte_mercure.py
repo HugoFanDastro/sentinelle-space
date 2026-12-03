@@ -71,6 +71,7 @@ def _trajectoire(fiche: dict):
     import numpy as np
 
     from sentinelle.core.skyfield_engine import _get_ephemerides, _get_ts, get_lieu
+    from sentinelle.core.sites import cle_principale
 
     eph, ts = _get_ephemerides(), _get_ts()
     debut = datetime.fromisoformat(fiche["debut_utc"])
@@ -78,7 +79,7 @@ def _trajectoire(fiche: dict):
     n = 240
     instants = [debut + (fin - debut) * k / (n - 1) for k in range(n)]
     t_g = ts.from_datetimes(instants)
-    p = (eph["earth"] + get_lieu("site_alpha")).at(t_g)
+    p = (eph["earth"] + get_lieu(cle_principale())).at(t_g)
     v_sol = p.observe(eph["sun"]).apparent().xyz.au
     v_mer = p.observe(eph["mercury"]).apparent().xyz.au
     u_sol = v_sol / np.linalg.norm(v_sol, axis=0)

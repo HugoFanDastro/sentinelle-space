@@ -17,6 +17,15 @@ Un bail court protège d'un processus mort pendant l'envoi : la ligne passe en
 `incertaine`, jamais en nouvelle annonce immédiate. Les tentatives sont
 bornées ; après épuisement, la ligne reste `echec` et rien n'est republié.
 
+Deux durcissements issus de la contre-expertise P10-B (03/12/2026) :
+
+- **bail de réservation** : `reserver_avec_bail` renvoie le couple
+  `(tentative, date_maj)` de la ligne ; `finaliser` ne peut clore que ce
+  couple. Le résultat tardif d'une tentative expirée ne peut donc plus
+  écraser une réservation plus récente.
+- **Retry-After** : le délai imposé par Discord est mémorisé et prime sur le
+  délai de sécurité de 30 min. Aucune republication ne part avant expiration.
+
 Ce module ne promet pas une livraison « exactement une fois » : une réponse
 perdue suivie d'une reprise peut produire un doublon. Il garantit qu'aucune
 annonce n'est envoyée sans réservation, et qu'une annonce confirmée n'est
@@ -76,19 +85,35 @@ def _age(texte, maintenant: datetime) -> float:
         return float("inf")
 
 
-def reserver(
+def _bail(tentatives: int, moment: datetime) -> str:
+    """Jeton de réservation : couple (tentative, date_maj) de la ligne."""
+    return f"{int(tentatives)}|{_iso(moment)}"
+
+
+def _retry_apres(ligne) -> float:
+    try:
+        return max(0.0, float(ligne or 0.0))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def reserver_avec_bail(
     environnement: str,
     user_id: str | int,
     niveau: int,
     *,
     maintenant: datetime | None = None,
-) -> str:
+) -> tuple[str, str | None]:
     """Réserve le droit d'annoncer `(env, membre, niveau)`.
 
     `BEGIN IMMEDIATE` + la contrainte UNIQUE font foi : un seul appelant
     obtient `ANNONCER`, même si plusieurs tâches appellent en parallèle.
     En cas d'erreur de base, on renvoie `INCERTAINE` : jamais d'annonce sans
     marqueur durable.
+
+    Le second élément est le **bail** de la réservation obtenue ; il doit
+    être transmis à `finaliser` pour que le résultat soit appliqué à cette
+    réservation précise, et non à une tentative plus récente.
     """
     env = str(environnement or "prod")
     identifiant = str(user_id)
@@ -99,7 +124,7 @@ def reserver(
         conn.execute("BEGIN IMMEDIATE")
         ligne = conn.execute(
             """
-            SELECT statut, tentatives, date_maj
+            SELECT statut, tentatives, date_maj, retry_apres
             FROM annonces_niveaux
             WHERE environnement = ? AND user_id = ? AND niveau = ?
             """,
@@ -116,22 +141,23 @@ def reserver(
                 (env, identifiant, niveau, STATUT_EN_COURS, _iso(moment), _iso(moment)),
             )
             conn.commit()
-            return ANNONCER
+            return ANNONCER, _bail(1, moment)
 
         statut = str(ligne[0] or "")
         tentatives = int(ligne[1] or 0)
         age = _age(ligne[2], moment)
+        retry_apres = _retry_apres(ligne[3])
 
         if statut == STATUT_ENVOYEE:
             conn.rollback()
-            return DEJA
+            return DEJA, None
         if statut == STATUT_ECHEC:
             conn.rollback()
-            return ECHEC
+            return ECHEC, None
         if statut == STATUT_EN_COURS:
             if age < LEASE_EN_COURS_S:
                 conn.rollback()
-                return EN_COURS
+                return EN_COURS, None
             # Bail expiré : le message est peut-être parti. Aucune
             # republication immédiate.
             conn.execute(
@@ -144,12 +170,13 @@ def reserver(
                  identifiant, niveau),
             )
             conn.commit()
-            return INCERTAINE
+            return INCERTAINE, None
 
-        # Statut incertain.
-        if age < DELAI_INCERTAIN_S:
+        # Statut incertain : respecter le délai de sécurité ET le Retry-After
+        # explicite de Discord, qui peut dépasser 30 min (429 global).
+        if age < max(DELAI_INCERTAIN_S, retry_apres):
             conn.rollback()
-            return INCERTAINE
+            return INCERTAINE, None
         if tentatives >= MAX_TENTATIVES:
             conn.execute(
                 """
@@ -161,26 +188,41 @@ def reserver(
                  identifiant, niveau),
             )
             conn.commit()
-            return ABANDON
+            return ABANDON, None
         conn.execute(
             """
             UPDATE annonces_niveaux
-            SET statut = ?, tentatives = tentatives + 1, date_maj = ?
+            SET statut = ?, tentatives = tentatives + 1, date_maj = ?,
+                retry_apres = NULL
             WHERE environnement = ? AND user_id = ? AND niveau = ?
             """,
             (STATUT_EN_COURS, _iso(moment), env, identifiant, niveau),
         )
         conn.commit()
-        return ANNONCER
+        return ANNONCER, _bail(tentatives + 1, moment)
     except Exception:
         conn.rollback()
         logger.exception(
             "Annonce de niveau : réservation impossible (%s/%s/%s)",
             env, identifiant, niveau,
         )
-        return INCERTAINE
+        return INCERTAINE, None
     finally:
         conn.close()
+
+
+def reserver(
+    environnement: str,
+    user_id: str | int,
+    niveau: int,
+    *,
+    maintenant: datetime | None = None,
+) -> str:
+    """Décision seule — compatibilité avec les appelants historiques."""
+    decision, _ = reserver_avec_bail(
+        environnement, user_id, niveau, maintenant=maintenant
+    )
+    return decision
 
 
 def finaliser(
@@ -191,13 +233,17 @@ def finaliser(
     *,
     message_id: str | None = None,
     erreur: str | None = None,
+    retry_apres: float | None = None,
+    bail: str | None = None,
     maintenant: datetime | None = None,
 ) -> None:
     """Enregistre le résultat réel d'une livraison réservée.
 
     Seules les lignes encore `en_cours` (ou `incertaine` pour une réponse
-    tardive) sont mises à jour : un résultat périmé ne peut pas écraser un
-    état plus récent.
+    tardive) sont mises à jour. Quand `bail` est fourni, la mise à jour est
+    en plus conditionnée au couple `(tentatives, date_maj)` : le résultat
+    tardif d'une ancienne réservation ne peut pas écraser une réservation
+    plus récente.
     """
     cible = {
         "envoyee": STATUT_ENVOYEE,
@@ -210,22 +256,40 @@ def finaliser(
     env = str(environnement or "prod")
     identifiant = str(user_id)
     moment = _maintenant(maintenant)
+    requete = """
+        UPDATE annonces_niveaux
+        SET statut = ?, message_id = COALESCE(?, message_id),
+            derniere_erreur = ?, date_maj = ?,
+            retry_apres = COALESCE(?, retry_apres)
+        WHERE environnement = ? AND user_id = ? AND niveau = ?
+          AND statut IN (?, ?)
+    """
+    parametres = [
+        cible, str(message_id) if message_id else None,
+        str(erreur)[:200] if erreur else None, _iso(moment),
+        max(0.0, float(retry_apres)) if retry_apres is not None else None,
+        env, identifiant, int(niveau), STATUT_EN_COURS, STATUT_INCERTAINE,
+    ]
+    if bail is not None:
+        tentative_txt, _, maj = str(bail).partition("|")
+        try:
+            tentative = int(tentative_txt)
+        except ValueError:
+            tentative = -1
+        if tentative < 0 or not maj:
+            logger.warning("Annonce de niveau : bail illisible ignoré (%r)", bail)
+            return
+        requete += " AND tentatives = ? AND date_maj = ?"
+        parametres += [tentative, maj]
     conn = db.get_connection()
     try:
-        conn.execute(
-            """
-            UPDATE annonces_niveaux
-            SET statut = ?, message_id = COALESCE(?, message_id),
-                derniere_erreur = ?, date_maj = ?
-            WHERE environnement = ? AND user_id = ? AND niveau = ?
-              AND statut IN (?, ?)
-            """,
-            (cible, str(message_id) if message_id else None,
-             str(erreur)[:200] if erreur else None, _iso(moment),
-             env, identifiant, int(niveau), STATUT_EN_COURS,
-             STATUT_INCERTAINE),
-        )
+        curseur = conn.execute(requete, tuple(parametres))
         conn.commit()
+        if bail is not None and not curseur.rowcount:
+            logger.debug(
+                "Annonce de niveau : résultat tardif ignoré (%s/%s/%s)",
+                env, identifiant, niveau,
+            )
     except Exception:
         conn.rollback()
         logger.exception(
@@ -247,7 +311,7 @@ def etat(
         ligne = conn.execute(
             """
             SELECT statut, tentatives, message_id, derniere_erreur,
-                   date_creation, date_maj
+                   date_creation, date_maj, retry_apres
             FROM annonces_niveaux
             WHERE environnement = ? AND user_id = ? AND niveau = ?
             """,
@@ -264,5 +328,5 @@ def etat(
         "derniere_erreur": ligne[3],
         "date_creation": ligne[4],
         "date_maj": ligne[5],
+        "retry_apres": float(ligne[6] or 0.0),
     }
-

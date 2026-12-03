@@ -27,6 +27,7 @@ from sentinelle.core import database as db
 from sentinelle.core.embed_templates import meteor_embed
 from sentinelle.core.discord_sender import discord_sender
 from sentinelle.core.ref_generator import ref_evenement, slug_discriminant
+from sentinelle.core.sites import cle_principale
 from sentinelle.core.skyfield_engine import (
     PARIS,
     _get_ephemerides,
@@ -139,13 +140,13 @@ def gene_lunaire(pic_utc: datetime) -> dict:
 
 
 def _hauteur_radiant(essaim: dict, quand_utc: datetime) -> float:
-    """Hauteur (deg) du radiant vu depuis Site Alpha à un instant donné."""
+    """Hauteur (deg) du radiant vu du site principal, à un instant donné."""
     from skyfield.api import Star
 
     eph, ts = _get_ephemerides(), _get_ts()
     ad_h, dec_deg = essaim["radiant"]
     etoile = Star(ra_hours=ad_h, dec_degrees=dec_deg)
-    obs = (eph["earth"] + get_lieu("site_alpha")).at(ts.from_datetime(quand_utc))
+    obs = (eph["earth"] + get_lieu(cle_principale())).at(ts.from_datetime(quand_utc))
     alt, _az, _d = obs.observe(etoile).apparent().altaz()
     return float(alt.degrees)
 
@@ -157,7 +158,7 @@ def _fenetre_optimale(essaim: dict, pic_utc: datetime) -> list[datetime] | None:
     """
     eph, ts = _get_ephemerides(), _get_ts()
     soleil = eph["sun"]
-    obs_base = eph["earth"] + get_lieu("site_alpha")
+    obs_base = eph["earth"] + get_lieu(cle_principale())
     debut = (pic_utc - timedelta(days=1)).replace(hour=18, minute=0)
 
     points = []

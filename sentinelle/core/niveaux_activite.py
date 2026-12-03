@@ -154,8 +154,8 @@ async def _annoncer_palier(
         return
 
     identifiant = str(getattr(membre, "id", etat.get("user_id")))
-    decision = await asyncio.to_thread(
-        annonces_niveaux.reserver, environnement, identifiant, niveau
+    decision, bail = await asyncio.to_thread(
+        annonces_niveaux.reserver_avec_bail, environnement, identifiant, niveau
     )
     if decision != annonces_niveaux.ANNONCER:
         logger.debug(
@@ -164,7 +164,7 @@ async def _annoncer_palier(
         )
         return
     try:
-        statut, message_id = await asyncio.to_thread(
+        resultat = await asyncio.to_thread(
             niveaux_public.annoncer_niveau_statut,
             getattr(membre, "id", etat.get("user_id")),
             getattr(membre, "display_name", None),
@@ -173,13 +173,20 @@ async def _annoncer_palier(
             role=nom if ok else None,
             role_change=not avait_role,
         )
+        if len(resultat) == 3:
+            statut, message_id, retry_apres = resultat
+        else:  # compatibilité avec un appelant qui ne renvoie que 2 valeurs
+            statut, message_id = resultat
+            retry_apres = None
     except Exception:
         logger.exception("Annonce de niveau non envoyée (non bloquant)")
-        statut, message_id = niveaux_public.ENVOI_INCERTAINE, None
+        statut, message_id, retry_apres = (
+            niveaux_public.ENVOI_INCERTAINE, None, None,
+        )
     await asyncio.to_thread(
         annonces_niveaux.finaliser,
         environnement, identifiant, niveau, statut,
-        message_id=message_id,
+        message_id=message_id, bail=bail, retry_apres=retry_apres,
     )
 
 
@@ -197,10 +204,13 @@ async def _verifier_evenements(membre, guilde, environnement: str) -> list[dict]
         return []
     for recompense in recompenses:
         if environnement == "prod":
+            # Une réparation (crédit présent, réclamation manquante) n'a pas
+            # d'état de niveau : elle réattribue le rôle, sans annonce.
             await evenements.attribuer_role(membre, guilde, recompense)
-            await _annoncer_palier(
-                membre, guilde, recompense["etat"], environnement
-            )
+            if recompense.get("etat"):
+                await _annoncer_palier(
+                    membre, guilde, recompense["etat"], environnement
+                )
     return recompenses
 
 
