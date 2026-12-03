@@ -14,9 +14,9 @@
       "source": ".gitattributes"
     },
     {
-      "bytes": 4720,
+      "bytes": 5405,
       "path": ".github/workflows/ci.yml",
-      "sha256": "f7dfdd24bb104ec25bf83c39ac24d2dc089879c23c3ccd2debd46d07fbe78e26",
+      "sha256": "650e0859f9dc4496b5f56ddaa0585082293d17a4fd17b6809e2c14fc349e5b7c",
       "source": "template:.github/workflows/ci.yml"
     },
     {
@@ -110,9 +110,9 @@
       "source": "documentation/scientific-methods.md"
     },
     {
-      "bytes": 4873,
+      "bytes": 4907,
       "path": "documentation/security.md",
-      "sha256": "623cb30a3cda7e126af58f767b8546c1912a9c70004cb1fbfe09d1917736ee94",
+      "sha256": "f67e5d00db7d27c13b2b409408b719b33851963bd0c214b7dd4cdea8dcf7699a",
       "source": "documentation/security.md"
     },
     {
@@ -542,9 +542,9 @@
       "source": "sentinelle/core/rattrapage_crons.py"
     },
     {
-      "bytes": 7938,
+      "bytes": 7994,
       "path": "sentinelle/core/ref_generator.py",
-      "sha256": "ce0a4e269086c5cbf850bb18691cbaeb7245c8e8259a53d254c82aea65f4fd15",
+      "sha256": "35c8b2fadebd6b2ebc411e293a951ecaaaac2ea2a5f0af759c5e0979a954dbdd",
       "source": "sentinelle/core/ref_generator.py"
     },
     {
@@ -776,9 +776,9 @@
       "source": "sentinelle/modules/apod/main.py"
     },
     {
-      "bytes": 3655,
+      "bytes": 3683,
       "path": "sentinelle/modules/apod/test_translation_service.py",
-      "sha256": "055fa6fca54048304c4392fdd0d469313068289f0f27d76d13ce840add47889d",
+      "sha256": "9f5776672cd056fc7c2c9142e7c10fdc360d01a8a85d2a796faa86c2464163b2",
       "source": "sentinelle/modules/apod/test_translation_service.py"
     },
     {
@@ -1178,9 +1178,9 @@
       "source": "tests/test_carte_transit.py"
     },
     {
-      "bytes": 4185,
+      "bytes": 4345,
       "path": "tests/test_ci_validation.py",
-      "sha256": "2bb653cc55378dc2626fe6d9c9d1165c46b3527a384fc40e2ec01a25741316f3",
+      "sha256": "5f2b430bd4e7775da0d2ae3cff414b1281d48aebcc3686476f4186ebb52c1282",
       "source": "tests/test_ci_validation.py"
     },
     {
@@ -1744,5 +1744,5 @@
   ],
   "policy_sha256": "871b490c7cce9200566690023f0678386807c5d609ba2cf153cb5524699f5d30",
   "schema": 1,
-  "source_commit": "f16b52916b08db686b2fdccac0635cd29b386912"
+  "source_commit": "ecdf86d8b11b19513bae3ecacde30892a54fadc9"
 }

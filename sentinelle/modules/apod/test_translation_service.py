@@ -9,7 +9,7 @@ from sentinelle.modules.apod.translation_service import APODTranslationService
 @pytest.fixture
 def translation_service():
     """Fixture pour créer un service avec mock de l'API key"""
-    with patch.dict('os.environ', {'GEMINI_API_KEY': 'test-key'}):
+    with patch.dict('os.environ', {'GEMINI_API_KEY': 'test-key'}):  # pragma: allowlist secret
         with patch('sentinelle.modules.apod.translation_service.genai.Client') as mock_client_class:
             with patch('sentinelle.modules.apod.translation_service.CacheManager') as mock_cache_class:
                 mock_cache = MagicMock()

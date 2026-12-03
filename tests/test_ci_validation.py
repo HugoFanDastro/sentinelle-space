@@ -131,7 +131,11 @@ def test_installation_compilation_et_tests_cibles(texte: str):
 
 def test_controles_secrets_et_perimetre_presents(texte: str):
     assert "detect-secrets==1.5.0" in texte
-    assert "detect-secrets scan --all-files" in texte
+    assert "detect-secrets scan" in texte
+    assert "git ls-files -z" in texte
+    assert "--all-files" not in texte
+    assert "MANIFEST_PUBLIC\\.json" in texte
+    assert "secret-like assignment found" in texte
     assert "publishable perimeter" in texte
     assert "forbidden directory" in texte
     assert "cp config.example.yaml config.yaml" in texte

@@ -81,7 +81,7 @@ def generate_ref(category: str, subcategory: str = None, date: datetime = None) 
 # Alphabet sans ambiguïté (pas de O/0, I/1) : 32^6 ≈ 1 milliard de
 # combinaisons — deux messages du même jour sur le même salon ne se
 # côtoient statistiquement jamais.
-_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ234567"
+_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ234567"  # pragma: allowlist secret
 
 
 def generer_reference_unique(category: str, date: datetime = None) -> str:
@@ -176,7 +176,7 @@ def slug_discriminant(texte: str, max_len: int = 12) -> str:
     """
     decomp = unicodedata.normalize("NFKD", str(texte or ""))
     sans_accents = "".join(c for c in decomp if not unicodedata.combining(c))
-    net = "".join(c for c in sans_accents.upper() if c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+    net = "".join(c for c in sans_accents.upper() if c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")  # pragma: allowlist secret
     return net[:max_len]
 
 

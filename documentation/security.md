@@ -14,7 +14,7 @@ a screenshot or a documentation example:
 - Discord webhook URLs (the token is in the URL);
 - the Discord bot token and any channel identifier used by the optional
   community gateway;
-- `NASA_API_KEY`, `GEMINI_API_KEY`, `TNS_API_KEY`, `X_BEARER_TOKEN`;
+- `NASA_API_KEY`, `GEMINI_API_KEY`, `TNS_API_KEY`, `X_BEARER_TOKEN`; <!-- pragma: allowlist secret -->
 - Space-Track identity and password;
 - `SANTE_PING_URL` (anyone with it can simulate heartbeats);
 - any SSH key or access token used to deploy.
